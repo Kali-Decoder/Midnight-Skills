@@ -247,10 +247,6 @@
           "summary": "Private RSVP party with unshielded privacy boundary + 1AM frontend"
         },
         {
-          "skillId": "example-zk-loan-application",
-          "summary": "ZK credit scoring loan dApp with Schnorr attestation"
-        },
-        {
           "skillId": "multinetwork",
           "summary": "One codebase, all networks"
         },

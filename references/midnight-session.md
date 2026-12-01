@@ -1,3 +1,15 @@
+---
+title: Browser Session & Providers
+description: Canonical Ledger 9 / Midnight.js 5 provider wiring for browser dApps — connect a 1AM or Lace wallet, build providers, then deploy and call contracts. Copy into lib/midnight.ts.
+category: Wallet & Providers
+author: Kali-Decoder
+tags:
+  - Providers
+  - Wallet
+  - Midnight.js
+  - Deploy
+---
+
 # Shared Browser Session + Providers (Ledger 9 / Midnight.js 5)
 
 Canonical provider wiring for DApp Connector browser dApps (1AM, Lace). Copy into `lib/midnight.ts`.

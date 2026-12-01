@@ -1,3 +1,15 @@
+---
+title: Browser DApp Gotchas
+description: Symptom → cause → fix table for DApp Connector wallets (1AM, Lace), Next.js and Midnight.js 5 on preview, preprod and mainnet — deploy, indexer, and ZK asset errors.
+category: Troubleshooting
+author: Kali-Decoder
+tags:
+  - Debugging
+  - DApp Connector
+  - Midnight.js
+  - ZK assets
+---
+
 # Midnight Browser DApp Gotchas (Ledger 9)
 
 Shared troubleshooting for DApp Connector wallets (1AM, Lace) + Next.js + Midnight.js 5 on preview / preprod / mainnet.

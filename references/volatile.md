@@ -1,3 +1,14 @@
+---
+title: Resolving Versions Safely
+description: How to resolve package versions and SDK APIs at use time instead of trusting @latest — co-versioned Midnight packages, live traps, and the resolve-at-use-time snippet.
+category: Versions
+author: Kali-Decoder
+tags:
+  - Versions
+  - npm
+  - Toolchain
+---
+
 # Resolving Volatile Facts
 
 Anything that changes release-to-release: package versions, SDK call signatures,
