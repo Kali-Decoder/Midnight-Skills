@@ -78,7 +78,7 @@ grep -n "in review" NUMBERS_INDEX.md      # numbers assigned to PRs that have no
 ```
 
 Then answer, in your notes:
-- **Does an MPS already describe this problem?** If yes, your MIP sets `MPS: MPS-00NN`, and the MPS must list your MIP in two places: its **`MIP:` front-matter field** (MIP-0001: proposals addressing an MPS "should also be listed in the corresponding MPS header") and its *Recommended MIPs* section. MPS-0018, for example, lists its five custody MIPs in `MIP: MIP-0012, MIP-0013, MIP-0022, MIP-0030, MIP-0033`. If no MPS exists and the problem is contested, write the MPS first.
+- **Does an MPS already describe this problem?** If yes, your MIP sets `MPS: MPS-00NN`, and the MPS should list your MIP in two places: its **`MIP:` front-matter field** (MIP-0001: proposals addressing an MPS "should also be listed in the corresponding MPS header") and its *Recommended MIPs* section. MPS-0018, for example, lists its five custody MIPs in `MIP: MIP-0012, MIP-0013, MIP-0022, MIP-0030, MIP-0033`. **Do not edit the MPS in your MIP's PR**, because each PR holds one proposal file. Per MPS-0001, updating the MPS's `MIP:` field and *Recommended MIPs* is a separate housekeeping PR that the editors approve. Open it once your MIP has a number. If no MPS exists and the problem is contested, write the MPS first.
 - **Which MIPs overlap?** Reviewers flag boundaries early (e.g. a mandate-token MIP vs MIP-0029 agent identity). State the boundary in your Rationale and *Out of scope* list.
 - **What do you depend on?** Put not-yet-accepted dependencies in `Requires:` (e.g. MIP-0013 requires MIP-0012; MIP-0033 requires MIP-0012, MIP-0013, MIP-0030).
 - **Is there a prototype?** Accepted MIPs link working code (MIP-0002 links a ledger PR and compiler issue; MIP-0018 links an experiments repo). Have one, or plan one in the Implementation Plan.
@@ -175,7 +175,7 @@ Taken from review comments on recent MIP/MPS PRs (sampled 22 Nov 2026). Check wh
 - [ ] Every template heading is present, all instruction text is removed, and the license block and copyright waiver are kept
 - [ ] Specification states its **versioning** rule: what counts as an amendment vs a superseding MIP
 - [ ] Path to Active has Acceptance Criteria and an Implementation Plan
-- [ ] `MPS:` and `Requires:` filled in (or `none`); if the MIP answers an MPS, that MPS lists it in its `MIP:` front-matter field as well as in *Recommended MIPs*
+- [ ] `MPS:` and `Requires:` filled in (or `none`); if the MIP answers an MPS, plan a separate housekeeping PR (not this one) to list it in that MPS's `MIP:` front-matter field and *Recommended MIPs*
 - [ ] No implementation code in the PR, only links
 - [ ] Commits are signed and verified, the CLA is signed, and the commit author is the human author (no AI author or co-author)
 - [ ] Acknowledgements has the MidSkills credit line (§3), unless the author chose to remove it

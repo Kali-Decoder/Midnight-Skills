@@ -1,6 +1,6 @@
 # MidSkills skills to MIPs mapping
 
-**Source:** `midnightntwrk/midnight-improvement-proposals` at commit `eb62664` (20 Nov 2026), read 22 Nov 2026. Every status below is taken from the file's front matter, and every relationship from its `Requires` / `MPS` / `MIP` fields. MIP-0010 and MIP-0027 (protocol core, no developer build surface) were not read in full.
+**Source:** `midnightntwrk/midnight-improvement-proposals` at commit `eb62664` (20 Nov 2026), read 22 Nov 2026. Every status below is taken from the file's front matter, and every relationship from its `Requires` / `MPS` / `MIP` fields. MIP-0010 and MIP-0027 (protocol core, no developer build surface) were not read in full. **Update 2 Dec 2026:** MIP-0030 and MIP-0033 moved Draft → Proposed (MIP repo PR #440).
 
 **Re-check this file on every MidSkills refresh** with the status script in `../SKILL.md` §2. A status change here is the earliest signal that a skill needs updating.
 
@@ -47,15 +47,16 @@ Build on the ZSwap protocol as shipped, plus offer files per MIP-0005 with its P
 
 The Ledger 9 core (events, ECDSA, contract-to-contract calls as shipped in Compact 0.36.1) is buildable now on two Accepted MIPs; see the `compact/` and `security/` skills. Capsule runtime and caller-identity-as-spec are watch items.
 
-### Fee Abstraction — DRAFT AGAINST PROPOSAL (product), WATCH (standards)
+### Fee Abstraction — DRAFT AGAINST PROPOSAL
 
 | Doc | Status | Note |
 |---|---|---|
 | MPS-0031 Community-Governed DUST Grant DAO | Proposed (Jul 2026), no MIP | No spec yet |
-| MIP-0033 Scoped Grants and dApp Connection for Custody Accounts | **Draft** (Sep 2026) | Requires MIP-0012, MIP-0013, MIP-0030 |
+| MIP-0033 Scoped Grants and dApp Connection for Custody Accounts | Proposed (Dec 2026) | Requires MIP-0012, MIP-0013, MIP-0030 |
+| MIP-0030 ECDSA authorisation (custody cluster) | Proposed (Dec 2026) | Requires MIP-0012, MIP-0013 |
 | MIP-0012 / MIP-0013 custody | Proposed (Jul 2026) | The custody-account base scoped grants build on |
 
-Ground the skill in the live products, because no MIP defines fee abstraction. The DUST DAO and scoped grants are watch items.
+Ground the skill in the live products, because no MIP defines fee abstraction as a whole. Scoped grants now enter the skill: teach them from MIP-0033, state that it is Proposed and builds on Proposed custody MIPs, and don't teach them as shipped. The DUST DAO is still a watch item.
 
 ### Third-party wallet (e.g. Gero) — NO MIP
 
@@ -103,7 +104,7 @@ Build against MIP-0007, not just the SDK docs. This is the strongest mapping her
 | Skill | Verdict | Context |
 |---|---|---|
 | VIA Labs cross-chain | NO MIP | Protocol bridge context: MIP-0023 (Proposed), MIP-0008 (Draft). Not the VIA spec |
-| NIGHTGATE / ODATANO | NO MIP | Adjacent: MPS-0031 (Proposed), MIP-0033 (Draft). Neither defines it |
+| NIGHTGATE / ODATANO | NO MIP | Adjacent: MPS-0031 (Proposed), MIP-0033 (Proposed). Neither defines it |
 | Sig Network | NO MIP | Crypto context: MIP-0003 (Accepted), MIP-0021 Domain-Separation Convention (Proposed), MIP-0031 (Proposed) |
 | ZK Predicates pattern | DRAFT AGAINST PROPOSAL | MIP-0032 (Proposed), MPS-0043 (Proposed, no MIP), MPS-0049 (Proposed, answered by MIP-0032). Same honesty flag as selective disclosure |
 | Private Governance | WATCH | MIP-0016 NIGHT Staking (**Draft**), MIP-0024 Block Production Rewards (Proposed, requires MIP-0023), MPS-0017 governance-observability (in review, no file). Nothing Accepted, no staking live |
@@ -122,7 +123,7 @@ Build against MIP-0007, not just the SDK docs. This is the strongest mapping her
 
 ### The custody cluster
 
-MIP-0012 (contract custody), MIP-0013 (multi-key authorisation, requires 0012), MIP-0022 (recovery paths, requires 0012/0013), MIP-0030 (ECDSA authorisation, **Draft**, requires 0012/0013), and MIP-0033 (scoped grants, **Draft**, requires 0012/0013/0030). Together they form one family that answers **MPS-0018** (multi-key account custody), and MPS-0018 lists all five. The Passport skills teach the Foundation's localnet demo; this cluster defines how custody accounts will actually work. Note it with its Proposed/Draft status, and don't teach it as shipped.
+MIP-0012 (contract custody), MIP-0013 (multi-key authorisation, requires 0012), MIP-0022 (recovery paths, requires 0012/0013), MIP-0030 (ECDSA authorisation, Proposed, requires 0012/0013), and MIP-0033 (scoped grants, Proposed, requires 0012/0013/0030). Together they form one family that answers **MPS-0018** (multi-key account custody), and MPS-0018 lists all five. The Passport skills teach the Foundation's localnet demo; this cluster defines how custody accounts will actually work. Note each MIP with its current status (run the §2 script), and don't teach it as shipped.
 
 ## No MidSkills mapping
 
@@ -139,7 +140,7 @@ MIP-0012 (contract custody), MIP-0013 (multi-key authorisation, requires 0012), 
 | MIP-0005 Proposed → Accepted | Offer Files section of the ZSwap skill firms up |
 | MIP-0007 Proposed → Accepted | Midnames skills graduate |
 | MIP-0029 Proposed → Accepted | Agent Identity skill becomes buildable |
-| MIP-0033 Draft → Proposed | Scoped grants enter the Fee Abstraction skill |
+| MIP-0033 Proposed → Accepted | Scoped grants in the Fee Abstraction skill graduate to buildable |
 | MIP-0016 Draft → Proposed | Staking content becomes writable |
 | MPS-0013 or MPS-0043 gains a MIP | ZSwap business logic / selective disclosure get a canonical spec |
 | MIP-0012 / MIP-0013 Proposed → Accepted | Custody-account skills become buildable; Passport skills get a rewrite target |
