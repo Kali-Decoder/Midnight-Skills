@@ -21,7 +21,7 @@ export default function MidnightWalletPanel() {
   const { wallet, isConnected, unshieldedAddress, shieldedAddress, dustAddress } =
     useMidnightWallet();
   const [balances, setBalances] = useState<Formatted | null>(null);
-  const [shieldedNight, setShieldedNight] = useState<string | undefined>();
+  const [shieldedBalance, setShieldedBalance] = useState<string | undefined>();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -32,7 +32,7 @@ export default function MidnightWalletPanel() {
     try {
       const formatted = await wallet.getFormattedBalances();
       setBalances(formatted);
-      setShieldedNight(await wallet.getShieldedBalance());
+      setShieldedBalance(await wallet.getShieldedBalance());
       if (formatted.dustSyncing) {
         setTimeout(() => void refreshBalances(), 2500);
       }
@@ -69,7 +69,7 @@ export default function MidnightWalletPanel() {
       {balances ? (
         <ul>
           <li>Unshielded NIGHT: {balances.unshieldedBalance ?? '0'}</li>
-          <li>Shielded NIGHT: {shieldedNight ?? '0'}</li>
+          <li>Shielded tokens: {shieldedBalance ?? '0'}</li>
           <li>Shielded token types: {balances.shieldedTokenCount ?? 0}</li>
           <li>
             DUST:{' '}

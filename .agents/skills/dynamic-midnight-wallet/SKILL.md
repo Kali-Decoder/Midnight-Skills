@@ -255,8 +255,8 @@ if (dustSyncing) {
 Individual getters:
 
 ```tsx
-await primaryWallet.getShieldedBalance();   // shielded NIGHT
-await primaryWallet.getUnshieldedBalance(); // unshielded NIGHT
+await primaryWallet.getShieldedBalance();   // shielded tokens (NIGHT is always unshielded)
+await primaryWallet.getUnshieldedBalance(); // NIGHT and other unshielded tokens
 await primaryWallet.getDustBalance();       // { balance, cap }
 ```
 

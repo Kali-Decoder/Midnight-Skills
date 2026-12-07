@@ -1,6 +1,6 @@
 ---
 name: token-transfers
-description: Shielded and unshielded NIGHT token transfers, contract token (FungibleToken) design, balance queries, DUST mechanics, multi-party Zswap transactions, and the Either<ZswapCoinPublicKey, ContractAddress> recipient pattern for Midnight Network. Use when a user asks about sending NIGHT tokens, reading balances, building a token contract, the difference between shielded and unshielded transfers, how DUST is generated and consumed, or how to implement ERC-20-style transfers in Compact.
+description: NIGHT (always unshielded) and shielded token transfers, contract token (FungibleToken) design, balance queries, DUST mechanics, multi-party Zswap transactions, and the Either<ZswapCoinPublicKey, ContractAddress> recipient pattern for Midnight Network. Use when a user asks about sending NIGHT tokens, reading balances, building a token contract, the difference between shielded and unshielded transfers, how DUST is generated and consumed, or how to implement ERC-20-style transfers in Compact.
 ---
 
 # Token Transfers Skill
@@ -24,7 +24,7 @@ Midnight has two distinct token systems that operate independently: **ledger tok
 |---|---|---|
 | Where they live | Chain ledger, UTXO-based | Inside a Compact contract, account-based |
 | Transfer mechanism | Zswap (ZK atomic swap) | Circuit call (`transfer`, `mint`, `burn`) |
-| Privacy | Shielded or unshielded at UTXO level | Private state (balances can be private) |
+| Privacy | NIGHT is always unshielded (public); other ledger tokens are shielded or unshielded by token type | Private state (balances can be private) |
 | Fee resource | NIGHT generates DUST (transaction fees) | No fee role — just application logic |
 | Wallet SDK method | `facade.transferTransaction(...)` (Wallet SDK 2.x) | `contract.callTx.transfer(to, amount)` |
 | Who manages it | Protocol + wallet SDK | Your Compact contract |
@@ -34,20 +34,21 @@ Midnight has two distinct token systems that operate independently: **ledger tok
 
 ---
 
-## 2) NIGHT Token — Shielded vs Unshielded
+## 2) NIGHT Is Unshielded; Shielded Tokens Are Separate Token Types
 
-Every NIGHT UTXO is either **shielded** (private, hidden from observers) or **unshielded** (public, visible on-chain).
+**NIGHT is always unshielded.** Its balances, amounts, senders and receivers are public on the ledger. A token's privacy comes from its **token type**, not from the address that holds it: holding NIGHT at a shielded address does not make it private, and there is no mechanism to move a token between the shielded and unshielded pools. Source: [Shielded and unshielded](https://docs.midnight.network/tokens/overview#shielded-and-unshielded).
 
-| | Shielded | Unshielded |
+| | Unshielded tokens | Shielded tokens |
 |---|---|---|
-| Address prefix | `mn_shield1...` | `mn_addr_preprod1...` / `mn_addr1...` |
-| Amount visible | No | Yes |
-| Sender/receiver visible | No | Yes |
-| DUST generation | Yes (via Zswap registration) | Yes (via registration table) |
-| Faucet/bridge sends to | No | Yes — always unshielded first |
-| Required for | Privacy-sensitive transfers | Interop, faucet, bridge, contracts |
+| Examples | **NIGHT**, tokens minted with `mintUnshieldedToken` | DUST (fee resource, not transferable), tokens minted with `mintShieldedToken` |
+| Address | `mn_addr_preprod1...` / `mn_addr1...` | `mn_shield1...` (shielded coin public key) |
+| Amount visible | Yes | No |
+| Sender/receiver visible | Yes | No |
+| Transfer output type | `type: 'unshielded'` | `type: 'shielded'` (goes through Zswap) |
+| Faucet/bridge sends to | Yes (tNIGHT / NIGHT) | No |
+| Use for | NIGHT payments, faucet, bridge, contracts | Payments that must hide amounts and parties |
 
-**Critical:** Faucets and bridges always send to the **unshielded address**. Never give a shielded address to a faucet.
+**Critical:** NIGHT, and the testnet faucets that send tNIGHT, use the **unshielded address**. Never give a shielded address to a faucet. If your app needs private amounts, mint a shielded token in your contract; do not try to "shield" NIGHT.
 
 ### Address Types from Wallet SDK
 
@@ -62,7 +63,7 @@ const state = await Rx.firstValueFrom(
 const unshieldedAddress = state.unshielded.address;
 // → "mn_addr_preprod1qxy..."
 
-// Shielded coin public key — used as recipient in Zswap transfers
+// Shielded coin public key — recipient for shielded tokens (not NIGHT) in Zswap transfers
 const shieldedCoinPublicKey = state.shielded.coinPublicKey.toHexString();
 // → "0x3a7f..."
 

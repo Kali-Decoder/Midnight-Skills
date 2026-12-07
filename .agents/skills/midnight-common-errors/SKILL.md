@@ -1,6 +1,11 @@
 ---
 name: midnight-common-errors
-description: Look up a Midnight error message or code and get the cause, the fix, and the skill that explains it. Use when a user pastes an error from the Compact compiler, compact-runtime, Midnight.js, a wallet / DApp Connector, the indexer, the node (`1010: Invalid Transaction: Custom error: N`), Docker, or Next.js, or asks "what does this Midnight error mean".
+description: >
+  Look up a Midnight error message or code and get the cause, the fix, and the skill
+  that explains it. Use when a user pastes an error from the Compact compiler,
+  compact-runtime, Midnight.js, a wallet / DApp Connector, the indexer, the node
+  (`1010: Invalid Transaction: Custom error: N`), Docker, or Next.js, or asks "what
+  does this Midnight error mean".
 ---
 
 # Midnight Common Errors

@@ -1,6 +1,12 @@
 ---
 name: dust-gas-sponsorship
-description: Let one wallet pay Midnight transaction fees for another wallet's transaction, so users with zero DUST can transact from their first click. Use whenever a dApp onboards new users, offers a free tier, or covers usage for its users: the two-sided sponsorship flow (user proves and binds, sponsor adds DUST and submits), the sponsor service and its acceptance policy, sponsor economics and monitoring, and the hosted alternatives (NIGHTGATE, Capacity Exchange).
+description: >
+  Let one wallet pay Midnight transaction fees for another wallet's transaction, so
+  users with zero DUST can transact from their first click. Use whenever a dApp
+  onboards new users, offers a free tier, or covers usage for its users: the two-sided
+  sponsorship flow (user proves and binds, sponsor adds DUST and submits), the sponsor
+  service and its acceptance policy, sponsor economics and monitoring, and the hosted
+  alternatives (NIGHTGATE, Capacity Exchange).
 author: Kali-Decoder
 ---
 
