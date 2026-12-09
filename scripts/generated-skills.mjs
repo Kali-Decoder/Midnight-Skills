@@ -10,7 +10,8 @@ import { ROOT } from "./registry-utils.mjs";
 
 export const VERSIONS_PATH = join(ROOT, "references", "versions.json");
 export const ERRORS_PATH = join(ROOT, ".agents", "skills", "midnight-common-errors", "errors.json");
-export const VERSIONS_API = "https://midskills.sevryn.xyz/api/versions";
+// midskills.sevryn.xyz/api/versions answers 404 (checked 9 Dec 2026), so the live set is read from main.
+export const VERSIONS_API = "https://raw.githubusercontent.com/Kali-Decoder/Midnight-Skills/main/references/versions.json";
 
 const esc = (s) => String(s).replace(/\|/g, "\\|");
 const table = (head, rows) =>
@@ -40,10 +41,23 @@ description: The pinned, tested Midnight version set (Compact devtools and toolc
 Midnight packages only work as a **tested set**. Install the whole set below together, with exact versions. Never \`@latest\`.
 
 > ${v.note}
+${v.currentMatrix ? `
+## Newer support-matrix set (not yet this repo's tested set)
 
+${v.currentMatrix.note} Checked: ${v.currentMatrix.checked}.
+
+${table(
+  ["Component", "Support matrix"],
+  Object.entries(v.currentMatrix)
+    .filter(([k]) => k !== "note" && k !== "checked")
+    .map(([k, ver]) => [`\`${k}\``, `\`${ver}\``]),
+)}
+
+To build on this set, take all of it together from the [support matrix](https://docs.midnight.network/relnotes/support-matrix). Do not mix it with the tables below. A contract compiled with 0.37.0 needs compact-runtime 0.22.x and Midnight.js 6; a 0.36.x build needs compact-runtime 0.21.0 and Midnight.js 5.
+` : ""}
 ## Workflow
 
-1. **Get the live set first.** \`GET ${VERSIONS_API}\` returns this same data as JSON (shape of [\`versions.json\`](versions.json)). If it answers and differs from this page, the live set wins: this page is the copy from the last skills release.
+1. **Get the live set first.** \`GET ${VERSIONS_API}\` returns this file from \`main\` (shape of [\`versions.json\`](versions.json)). If it answers and differs from this page, the live set wins: this page is the copy from the last skills release.
 2. Pick packages from the tables: browser dApps need **Browser / shared**; Node scripts, CLIs, and tests add **Node only**.
 3. Install with \`--save-exact\` using the commands below; set the toolchain with \`compact update\`.
 4. Run \`midnight-doctor\` to confirm the project matches.

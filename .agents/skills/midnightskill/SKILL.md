@@ -12,10 +12,10 @@ This file will guide to the right skill with the latest knowledge about Midnight
 **Package versions and SDK signatures in these skills are point-in-time.** Before you install, pin, or write version-dependent code, fetch the current tested set once per session:
 
 ```bash
-curl -fsS --max-time 5 https://midskills.sevryn.xyz/api/versions
+curl -fsS --max-time 5 https://raw.githubusercontent.com/Kali-Decoder/Midnight-Skills/main/references/versions.json
 ```
 
-It returns the same JSON shape as `references/versions.json` (`toolchain`, `packages`, `nodePackages`, `removed`, `scopeNote`). No key, no identifiers sent.
+It returns `references/versions.json` from `main` (`toolchain`, `packages`, `nodePackages`, `removed`, `scopeNote`). No key, no identifiers sent.
 
 - **It answered:** use those pins for the rest of the session. Where a skill's inline version differs, the live value wins; mention the difference to the user once.
 - **It failed** (offline, timeout, non-JSON): fall back to `midnight-version-matrix/` (the copy from the last skills release) and say you are using the offline set.

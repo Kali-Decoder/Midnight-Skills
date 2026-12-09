@@ -37,7 +37,7 @@ node packages/mcp/bin/midskills-mcp.mjs
 | `search_skills` | Ranked skills for a task (`query`, optional `limit`) |
 | `get_skill` | A skill's `SKILL.md` plus its `references/` files. Accepts the registry id, folder name, or SKILL.md name |
 | `get_reference` | One reference file: inside a skill (`skill` + `references/x.md`) or shared (`references/gotchas.md`) |
-| `get_versions` | The tested version set, live from `https://midskills.sevryn.xyz/api/versions`, falling back to the bundled copy (`live: false` skips the network) |
+| `get_versions` | The tested version set, live from `references/versions.json` on `main` (raw.githubusercontent.com), falling back to the bundled copy (`live: false` skips the network) |
 | `lookup_error` | Cause, fix, and source skill for an error message or `Custom error: N` code |
 
 ## Configuration
@@ -45,7 +45,7 @@ node packages/mcp/bin/midskills-mcp.mjs
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `MIDSKILLS_ROOT` | bundled content | Serve another checkout of the repo |
-| `MIDSKILLS_VERSIONS_URL` | `https://midskills.sevryn.xyz/api/versions` | Where `get_versions` looks for live pins |
+| `MIDSKILLS_VERSIONS_URL` | `https://raw.githubusercontent.com/Kali-Decoder/Midnight-Skills/main/references/versions.json` | Where `get_versions` looks for live pins |
 
 `get_versions` is the only network call. Nothing about you or your project is sent with it.
 

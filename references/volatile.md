@@ -21,7 +21,8 @@ npm's latest is a documented trap. Two traps are live as of Nov 2026:
 
 | Trap | What happens |
 |------|--------------|
-| Scope split | New Midnight.js releases (5.0.2+) publish **only** under `@midnightntwrk`; `@midnight-ntwrk/midnight-js-*` stops at 5.0.1. `compact-runtime`, `compact-js` and `platform-js` are still published **only** under `@midnight-ntwrk`. Mixing the wrong scopes installs two copies of the ledger WASM. |
+| Scope split | New Midnight.js releases (5.0.2+) publish **only** under `@midnightntwrk`; `@midnight-ntwrk/midnight-js-*` stops at 5.0.1. `compact-runtime` stays `@midnight-ntwrk` on every set (compiled contracts import that name). `compact-js` and `platform-js` are `@midnight-ntwrk` up to 3.0.2 / 3.0.0 and `@midnightntwrk` from 6.1.0 / 4.0.0 (Midnight.js 6). Mixing the wrong scopes installs two copies of the ledger WASM. |
+| Matrix moved (4 Dec 2026) | The support matrix now lists Compact 0.37.0 (language 0.29.0), compact-runtime 0.22.0 and Midnight.js / testkit-js 6.0.0 on all three networks. This repo's tested set is still the 21 Nov one below (`currentMatrix` in versions.json has the new one). The sets don't mix: Midnight.js 6 refuses 0.36.x artifacts (`EraMismatchError`), Midnight.js 5 refuses 0.37.0 artifacts, and runtime 0.21.0 refuses 0.37.0 output (`Version mismatch: compiled code expects 0.22.0`). |
 | Mixed eras | `compact-runtime` 0.16 with a 0.36.x-compiled contract throws a version mismatch; Midnight.js 4.x / Wallet SDK 1.x cannot transact on Ledger 9 networks; `ledger-v9` < 1.0.2 fails with Midnight.js 5.0.0. |
 
 A bare `compact update` installs the newest toolchain and makes it the default.
