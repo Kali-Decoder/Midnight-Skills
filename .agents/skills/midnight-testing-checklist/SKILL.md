@@ -13,7 +13,7 @@ What "tested" means for a Midnight dApp, as boxes to tick. For how to write each
 
 1. Run `midnight-doctor` first. A version FAIL makes every test result meaningless.
 2. Find the existing suites (`vitest.config.*`, `**/*.test.ts`, CI workflows) and run them once to get a baseline.
-3. Walk sections A–E. For each missing item, name the test to add (file + what it asserts).
+3. Walk sections A–F. For each missing item, name the test to add (file + what it asserts).
 4. Write or extend tests starting with section B: negative tests catch the bugs that matter on a privacy chain.
 5. Report what passes, what is missing, and the exact commands.
 
@@ -30,8 +30,8 @@ What "tested" means for a Midnight dApp, as boxes to tick. For how to write each
 - [ ] Every `assert` has a test that makes it fail and checks the message.
 - [ ] Every privileged circuit is called by a non-authorized identity and rejected.
 - [ ] Every one-shot action is replayed and rejected (nullifier / round).
-- [ ] Every witness is replaced with a dishonest implementation (wrong secret, out-of-range value) and the circuit rejects it.
-- [ ] For each value meant to stay private: read the public ledger (and emitted events) after the call and assert the value does not appear.
+- [ ] Every witness is replaced with a dishonest implementation (wrong secret, out-of-range value) and the circuit rejects it. Through the compiled JavaScript this only shows the JavaScript `assert` refusing; section F shows the circuit refusing.
+- [ ] For each value meant to stay private: read the public ledger (and emitted events) after the call and assert the value does not appear. Also search the public part of the built transaction (inputs, outputs, public transcript), and, as a control, find the value in the private part, so a broken search can't pass. Search only for values unlikely to appear by chance (a 32-byte secret or nonce, not a small number). A `Bytes<32>` that ends in `0x00` shows up in the built proof data without its trailing zero bytes (compact-runtime 0.16, 0.21 and 0.22), so match it with those bytes trimmed.
 - [ ] Two actions by the same user cannot be linked from public state when unlinkability is a requirement.
 
 ## C. End-to-end on a local devnet — see `hello-world/`, `example-counter/`
@@ -56,6 +56,18 @@ What "tested" means for a Midnight dApp, as boxes to tick. For how to write each
 - [ ] CI runs section A on every PR and section C at least before every release.
 - [ ] CI runs `midnight-doctor --json` (or an equivalent version check) and fails on any FAIL.
 - [ ] The network and versions each release was tested on are recorded (e.g. "preprod, Ledger 9.1 set").
+
+## F. Tests that prove the tests work
+
+The suites above call the compiled JavaScript, which runs the same `assert`s as the circuit. A refused call there shows an honest client stops; it does not show the circuit stops a client that skips those checks.
+
+- [ ] **Cheat client.** Build transactions with the compiled JavaScript's `assert`s turned into no-ops, then check them against the real circuit: `check` from `@midnightntwrk/zkir-v3` over `proofDataIntoSerializedPreimage(...)` from `@midnight-ntwrk/compact-runtime`. Each cheat must be refused by the checker, and the first test shows the honest transaction passes the same path. Assert *how* it was refused: a clean "no" (the values don't satisfy the circuit) is stronger than a WebAssembly trap (the transaction doesn't have the circuit's shape).
+- [ ] **Old build kept next to the fix.** When a test guards a fixed hole, keep the vulnerable build compiled beside the fixed one, pass the build path as an env var, and run the attack tests against the old build too. They must fail there. An attack test that passes on both builds tests nothing.
+- [ ] **Mutant sweep.** Change one rule of the contract at a time (drop an `assert`, flip a comparison, skip a hash input), recompile, run the suite: every mutant must make a named test fail. List the mutants that change nothing observable as equivalent, with the reason.
+- [ ] **Stale build.** Build a call, let another transaction change the state it read, then submit it. A call built on an older state can be refused or can run out of its declared budget; the node can accept it into the pool and it still never lands. Tests and clients count a call as landed only when it is on the indexer, never on the node's "accepted".
+- [ ] **Artifacts match the chain** (Midnight.js 6). Before a release, run `findDeployedContract` against the deployed address with the release's artifacts: Midnight.js 6 checks each verifier key against the compiler's manifest (`ZkArtifactIntegrityError`) and then against the chain (`ContractTypeError`, "Deployed verifier key differs from the local one").
+
+Worked examples, with counts: [halfhand-skills `sealed-count-proof`](https://github.com/Beo-Halfhand/halfhand-skills/tree/main/skills/sealed-count-proof) (`references/tests.md`: three levels of refusal, privacy scan, mutant sweep) and [hall-cage](https://github.com/Beo-Halfhand/hall-cage) (`test/attacks-cage3.test.mjs` runs the attack file against the old build).
 
 ## Related skills
 
