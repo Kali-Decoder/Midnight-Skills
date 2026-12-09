@@ -73,11 +73,17 @@ export ledger totalSupply: Uint<64>;
 export ledger nextTokenId: Uint<64>;
 export ledger tokenCommitments: Map<Uint<64>, Bytes<32>>;
 
-witness callerAddress(): Bytes<32>;
+witness secretKey(): Bytes<32>;
 
 constructor() {
   totalSupply = 0;
   nextTokenId = 1;
+}
+
+// The owner key is a hash of the owner's secret, so only the secret's holder can act as that owner.
+// A recipient shares ownerKey(theirSecret), computed off-chain, as `newOwner`.
+pure circuit ownerKey(sk: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "nft:owner:v1"), sk]);
 }
 
 circuit hashTokenData(owner: Bytes<32>, metaHash: Bytes<32>): Bytes<32> {
@@ -85,7 +91,7 @@ circuit hashTokenData(owner: Bytes<32>, metaHash: Bytes<32>): Bytes<32> {
 }
 
 export circuit mint(metaHash: Bytes<32>): [] {
-  const caller = disclose(callerAddress());
+  const caller = ownerKey(secretKey());
   const tokenId = nextTokenId;
   const commitment = hashTokenData(caller, metaHash);
   tokenCommitments.insert(tokenId, disclose(commitment));
@@ -94,7 +100,7 @@ export circuit mint(metaHash: Bytes<32>): [] {
 }
 
 export circuit transfer(tokenId: Uint<64>, newOwner: Bytes<32>, metaHash: Bytes<32>): [] {
-  const caller = disclose(callerAddress());
+  const caller = ownerKey(secretKey());
   const expected = hashTokenData(caller, metaHash);
   const pubId = disclose(tokenId);
   assert(tokenCommitments.member(pubId), "Token does not exist");

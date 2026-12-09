@@ -20,7 +20,7 @@ A gate, not a tutorial: go through every box, mark it pass / fail / n.a., and re
 ## A. What is public (midnight-security §1–§4)
 
 - [ ] Every `export ledger` field is meant to be public; per-user data that only its owner needs stays in private state.
-- [ ] No sensitive value is a circuit **argument** (all arguments are in the public transcript); secrets come from witnesses.
+- [ ] No sensitive circuit argument reaches a ledger operation, a branch that picks which ledger operations run, an `emit`, or a cross-contract call (those are public; the rest of an argument stays private).
 - [ ] Every `disclose()` is intentional: you can say in one sentence why that value may become public.
 - [ ] `Map` keys are not sensitive (keys are public on insert and lookup).
 - [ ] Anonymous membership uses `MerkleTree` / `HistoricMerkleTree`, not `Set.member` (which reveals the element).
@@ -38,7 +38,7 @@ A gate, not a tutorial: go through every box, mark it pass / fail / n.a., and re
 ## C. Authorization and witnesses (midnight-security §2, §5, §7)
 
 - [ ] Every witness output is validated with `assert` before it drives logic: the proof only guarantees what the circuit checks.
-- [ ] Every privileged circuit checks authority in-circuit (hash-based key, Merkle membership, or `kernel.caller()` with `is_some` checked); none trusts the frontend.
+- [ ] Every privileged circuit checks authority in-circuit (hash-based key or Merkle membership); none trusts the frontend, a `callerAddress()`-style witness or `ownPublicKey()`. `kernel.caller()` only where the call comes from another contract: for a user's own call it reads `none` off-chain and the transaction then fails on chain (§5b).
 - [ ] Replay is impossible: one-shot actions use a nullifier set, repeated auth includes a round or counter.
 - [ ] Cross-contract callees are compared against a stored address before their results are trusted (§5b).
 - [ ] Every invariant the contract relies on is an `assert`, not a comment.
