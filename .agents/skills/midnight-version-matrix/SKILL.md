@@ -9,11 +9,35 @@ description: The pinned, tested Midnight version set (Compact devtools and toolc
 
 Midnight packages only work as a **tested set**. Install the whole set below together, with exact versions. Never `@latest`.
 
-> Ledger 9.1 set (support matrix patch of 17 Nov 2026). Verified against npm on 21 Nov 2026. Cross-check docs.midnight.network/relnotes/support-matrix before pinning.
+> Ledger 9.1 set (support matrix patch of 17 Nov 2026), the set this repo's templates were tested on (21 Nov 2026). The support matrix moved on 4 Dec 2026 to Compact 0.37.0 / Midnight.js 6.0.0 (see currentMatrix); this file moves when the templates are recompiled and re-tested on it. Cross-check docs.midnight.network/relnotes/support-matrix before pinning.
+
+## Newer support-matrix set (not yet this repo's tested set)
+
+Support matrix set since 4 Dec 2026 (all three networks, ledger 9). Not yet the tested set of this repo: do not mix it with the packages below. Midnight.js 6 refuses artifacts from Compact 0.36.x (EraMismatchError) and Midnight.js 5 refuses 0.37.0 artifacts, so a project is on one set or the other. Checked: npm view and docs.midnight.network/relnotes/support-matrix, 9 Dec 2026.
+
+| Component | Support matrix |
+|---|---|
+| Compact devtools (`compact --version`) | `0.5.3` |
+| Compact toolchain (`compact compile --version`) | `0.37.0` |
+| Language version (pragma) | `0.29.0` |
+| `@midnight-ntwrk/compact-runtime` | `0.22.0` |
+| `@midnightntwrk/compact-js` | `6.1.0` |
+| `@midnightntwrk/platform-js` | `4.0.0` |
+| `@midnightntwrk/onchain-runtime-v4` | `4.0.2` |
+| `@midnightntwrk/ledger-v9` | `1.0.2` |
+| `@midnightntwrk/midnight-js-*` | `6.0.0` |
+| `@midnightntwrk/testkit-js` | `6.0.0` |
+| `@midnightntwrk/wallet-sdk` | `2.0.1` |
+| `@midnightntwrk/dapp-connector-api` | `4.1.0` |
+| Proof server image (`midnightntwrk/proof-server`) | `9.0.2` |
+| Indexer image (`midnightntwrk/indexer-standalone`) | `4.4.101` |
+| Midnight node image (`midnightntwrk/midnight-node`) | `2.1.101` |
+
+To build on this set, take all of it together from the [support matrix](https://docs.midnight.network/relnotes/support-matrix). Do not mix it with the tables below. A contract compiled with 0.37.0 needs compact-runtime 0.22.x and Midnight.js 6; a 0.36.x build needs compact-runtime 0.21.0 and Midnight.js 5.
 
 ## Workflow
 
-1. **Get the live set first.** `GET https://midskills.sevryn.xyz/api/versions` returns this same data as JSON (shape of [`versions.json`](versions.json)). If it answers and differs from this page, the live set wins: this page is the copy from the last skills release.
+1. **Get the live set first.** `GET https://raw.githubusercontent.com/Kali-Decoder/Midnight-Skills/main/references/versions.json` returns this file from `main` (shape of [`versions.json`](versions.json)). If it answers and differs from this page, the live set wins: this page is the copy from the last skills release.
 2. Pick packages from the tables: browser dApps need **Browser / shared**; Node scripts, CLIs, and tests add **Node only**.
 3. Install with `--save-exact` using the commands below; set the toolchain with `compact update`.
 4. Run `midnight-doctor` to confirm the project matches.
@@ -41,7 +65,7 @@ pragma language_version >= 0.28.0;
 
 ## Package scopes
 
-Midnight.js, Wallet SDK, ledger-v9, DApp Connector and testkit publish under @midnightntwrk. compact-runtime, compact-js and platform-js are still published only under @midnight-ntwrk (compiler output imports @midnight-ntwrk/compact-runtime). midnight-js-network-id has no 5.x release: setNetworkId was removed, pass networkId in config instead.
+Midnight.js, Wallet SDK, ledger-v9, DApp Connector and testkit publish under @midnightntwrk. compact-runtime keeps the @midnight-ntwrk name on every set (compiler output imports @midnight-ntwrk/compact-runtime). compact-js and platform-js are @midnight-ntwrk (3.0.2 / 3.0.0) on this set and moved to @midnightntwrk (6.1.0 / 4.0.0) with Midnight.js 6. midnight-js-network-id has no 5.x or 6.x release: setNetworkId was removed, pass networkId in config instead.
 
 ## Browser / shared packages
 

@@ -20,7 +20,7 @@ Midnight.js is the TypeScript SDK for building DApps on Midnight Network — ana
 
 ## 1) Package Map
 
-Midnight.js, the Wallet SDK, ledger-v9 and the DApp Connector publish under **`@midnightntwrk`**. `compact-runtime` and `compact-js` are still published only under **`@midnight-ntwrk`**, because the compiler's generated code imports `@midnight-ntwrk/compact-runtime`.
+Midnight.js, the Wallet SDK, ledger-v9 and the DApp Connector publish under **`@midnightntwrk`**. `compact-runtime` keeps the **`@midnight-ntwrk`** name on every set, because the compiler's generated code imports `@midnight-ntwrk/compact-runtime`. On the Midnight.js 5 set this skill uses, `compact-js` is also `@midnight-ntwrk` (3.0.2). Midnight.js 6 moved `compact-js` and `platform-js` to `@midnightntwrk` (6.1.0 / 4.0.0); see `midnight-version-matrix`.
 
 | Package | Purpose |
 |---|---|
