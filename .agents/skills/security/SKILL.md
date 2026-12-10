@@ -36,7 +36,7 @@ More precisely, for every ledger operation:
 | `counter.increment(n)` | The increment amount `n` and new value |
 | `merkleTree.insert(v)` | **Does NOT reveal `v`** — only that the tree grew |
 | `merkleTree.checkRoot(path)` | That someone proved membership — not which entry |
-| Circuit arguments | All of them — they are part of the public transcript |
+| Circuit arguments | Only what reaches a ledger operation (as an argument, or through a branch that picks which ledger operations run), an `emit`, or a cross-contract call. The rest stays private ([on-chain visibility](https://docs.midnight.network/guides/security-best-practices#on-chain-visibility)) |
 | `witness` return values | Nothing on-chain — the ZK proof only proves they existed |
 
 The public transcript is what the chain records: ledger reads, writes, and the structure of those operations. Witness values exist only in the proof's private inputs — they are never posted.
@@ -55,7 +55,7 @@ Run this against every contract before shipping.
 - [ ] Is a `Set<T>` used when anonymity is required? (`Set.member(v)` reveals `v` — use `MerkleTree` instead.)
 
 ### Circuit arguments
-- [ ] Every circuit parameter: is it part of the public transcript? (Yes, all of them.)
+- [ ] Every circuit parameter: does it reach a ledger operation, a branch that picks which ledger operations run, an `emit`, or a cross-contract call? Then that part is public.
 - [ ] Is any sensitive value passed directly as a circuit argument instead of through a witness?
 
 ### Commitments and hashes
@@ -367,7 +367,7 @@ Ledger 9 added features that create new things to review. All of these behaviors
 | `emit(...)` events | **Everything emitted is public**, indexed (`contractEvents`) and permanent. Treat an event like a ledger write: only emit `disclose()`d values. Emitting from the constructor is a compile error. |
 | Cross-contract calls (`contract X { circuit ...; }`) | The callee reference **and every argument** must be disclosed. The compiler rejects undisclosed ones (`contract call argument 1 might disclose the witness value`). The call graph is visible on-chain, so a call reveals which contract you touched and with what. Cycles fail at run time. Per the language reference, circuits that satisfy a contract type may not call witnesses. |
 | Callee trust | A contract-typed argument is supplied by the caller. Verify it is the contract you expect (compare against a stored address) before trusting its return values. |
-| `kernel.caller()` | Returns `Maybe<PublicAddress>`. Useful for contract-to-contract authorization, but it is the *immediate* caller. Check `is_some` and don't assume an end user. |
+| `kernel.caller()` | Returns `Maybe<PublicAddress>`. Useful for contract-to-contract authorization, but it is the *immediate* caller. Check `is_some` and don't assume an end user. Read it only in circuits another contract calls: off-chain execution records `none` for a user's top-level call, so the transaction fails on chain when its unshielded inputs all belong to that user (Compact 0.35.0 notes, ledger ADT reference). It cannot authorize users. |
 | `secp256k1EcdsaVerify(msgHash, sig, pk)` | Verifies a *hash*, not a message: hash the message yourself, with domain separation, inside the circuit. Always `assert` on the result. Since 0.35 it rejects the identity point as `pk`. The compiler changelog (0.33.x) says it accepts both low-s and high-s signatures, so treat signatures as malleable: never use one (or its hash) as a nullifier/replay key. Bind a nonce or round instead. |
 | `keccak256` / `sha512` | Fine for Ethereum interop. Prefer `persistentHash` / `persistentCommit` for Midnight-native commitments, and never hash small value spaces without a nonce. |
 | Recompiling for Ledger 9 | Moving from compiler 0.31 to 0.36.x changes verifier keys. Redeploy, or install new keys via the maintenance authority, and re-audit cross-contract callers and callees together. |
@@ -394,7 +394,7 @@ well-formedness check  →  guaranteed phase  →  fallible phase
 
 **Fees are forfeited on fallible failure.** An attacker who can force fallible failures can drain DUST from users' wallets. Ensure `assert` conditions in fallible circuits cannot be triggered by external state that an attacker can manipulate between proof generation and submission.
 
-**Front-running via public transcript.** Because the public transcript (including which circuit was called and all circuit arguments) is visible in the mempool before finalization, an observer can potentially act on that information before the transaction lands. If ordering matters (e.g., a swap), design circuits that include slippage bounds or use commitment reveals to defer sensitive data.
+**Front-running via public transcript.** Because the public transcript (which circuit was called, and every argument that reaches a ledger operation) is visible in the mempool before finalization, an observer can potentially act on that information before the transaction lands. If ordering matters (e.g., a swap), design circuits that include slippage bounds or use commitment reveals to defer sensitive data.
 
 ---
 
