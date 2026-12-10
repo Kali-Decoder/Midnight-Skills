@@ -38,7 +38,7 @@ A gate, not a tutorial: go through every box, mark it pass / fail / n.a., and re
 ## C. Authorization and witnesses (midnight-security §2, §5, §7)
 
 - [ ] Every witness output is validated with `assert` before it drives logic: the proof only guarantees what the circuit checks.
-- [ ] Every privileged circuit checks authority in-circuit (hash-based key or Merkle membership); none trusts the frontend, a `callerAddress()`-style witness or `ownPublicKey()`. `kernel.caller()` only where the call comes from another contract: for a user's own call it reads `none` off-chain and the transaction then fails on chain (§5b).
+- [ ] Every privileged circuit checks authority in-circuit (hash-based key or Merkle membership); none trusts the frontend, a `callerAddress()`-style witness or `ownPublicKey()`. `kernel.caller()` only where the call comes from another contract: for a user's own call it reads `none` off-chain, so the transaction fails on chain whenever its unshielded inputs all belong to that user (§5b).
 - [ ] Replay is impossible: one-shot actions use a nullifier set, repeated auth includes a round or counter.
 - [ ] Cross-contract callees are compared against a stored address before their results are trusted (§5b).
 - [ ] Every invariant the contract relies on is an `assert`, not a comment.

@@ -82,7 +82,7 @@ constructor() {
 
 // The owner key is a hash of the owner's secret, so only the secret's holder can act as that owner.
 // A recipient shares ownerKey(theirSecret), computed off-chain, as `newOwner`.
-pure circuit ownerKey(sk: Bytes<32>): Bytes<32> {
+export pure circuit ownerKey(sk: Bytes<32>): Bytes<32> {
   return persistentHash<Vector<2, Bytes<32>>>([pad(32, "nft:owner:v1"), sk]);
 }
 

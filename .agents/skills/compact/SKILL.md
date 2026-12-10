@@ -222,7 +222,7 @@ function findMerklePath(
 
 Witness data **never touches the chain**. Only the ZK proof that the circuit ran correctly goes on-chain.
 
-**A witness cannot tell the circuit who is calling.** Its body is the caller's own TypeScript, so a `callerAddress()` witness returns whatever the transaction builder wants, and `ownPublicKey()` is a witness too. There is no caller field on `WitnessContext`. Derive identity in the circuit from a secret instead (Pattern 2 below), and use `ownPublicKey()` only as a payout destination. Same rule as `token-transfers` §10.
+**A witness cannot tell the circuit who is calling.** Its body is the caller's own TypeScript, so a `callerAddress()` witness returns whatever the transaction builder wants, and `ownPublicKey()` is filled in by the caller's own client in the same way. There is no caller field on `WitnessContext`. Derive identity in the circuit from a secret instead (Pattern 2 below), and use `ownPublicKey()` only as a payout destination. Same rule as `token-transfers` §10.
 
 ---
 
@@ -244,7 +244,7 @@ The official security docs are "coming soon." Use these patterns from the compac
 | `ledger.lookup(k)` | Key `k` and the returned value |
 | `set.member(f(x))` | `f(x)`, not `x` |
 | `merkleTree.insert(v)` | **Does NOT reveal `v`** |
-| Circuit arguments | Only what reaches a ledger operation (as an argument, or through a branch that picks which ledger operations run). The rest stays private |
+| Circuit arguments | Only what reaches a ledger operation (as an argument, or through a branch that picks which ledger operations run), an `emit`, or a cross-contract call. The rest stays private |
 | `witness` return values | Nothing (stays local) |
 
 ### Pattern 1: Commitment (Store Hash, Not Value)
@@ -259,6 +259,8 @@ export circuit commitBalance(value: Uint<64>): [] {
   balanceCommitments.insert(disclose(publicKey(secretKey())), disclose(commitment));
 }
 ```
+
+In your own contract, give this owner key its own domain separator rather than reusing Pattern 2's admin one (see "Domain separator is critical" below).
 
 **Nonce reuse = privacy catastrophe.** Two commitments with same nonce + value are identical on-chain. Always fresh nonce.
 
