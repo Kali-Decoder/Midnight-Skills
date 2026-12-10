@@ -67,7 +67,7 @@ The suites above call the compiled JavaScript, which runs the same `assert`s as 
 - [ ] **Stale build.** Build a call, let another transaction change the state it read, then submit it. A call built on an older state can be refused or can run out of its declared budget; the node can accept it into the pool and it still never lands. Tests and clients count a call as landed only when it is on the indexer, never on the node's "accepted".
 - [ ] **Artifacts match the chain** (Midnight.js 6). Before a release, run `findDeployedContract` against the deployed address with the release's artifacts: Midnight.js 6 checks each verifier key against the compiler's manifest (`ZkArtifactIntegrityError`) and then against the chain (`ContractTypeError`, "Deployed verifier key differs from the local one").
 
-Worked examples, with counts: [halfhand-skills `sealed-count-proof`](https://github.com/Beo-Halfhand/halfhand-skills/tree/main/skills/sealed-count-proof) (`references/tests.md`: three levels of refusal, privacy scan, mutant sweep) and [hall-cage](https://github.com/Beo-Halfhand/hall-cage) (`test/attacks-cage3.test.mjs` runs the attack file against the old build).
+Worked examples, with counts: [halfhand-skills `sealed-count-proof`](https://github.com/Beo-Halfhand/halfhand-skills/tree/main/skills/sealed-count-proof) (`references/tests.md`: three levels of refusal, privacy scan, mutant sweep) and [hall-cage](https://github.com/Beo-Halfhand/hall-cage) (`test/attacks-cage3.test.mjs` runs the attack file against the old build; hall-cage is on the Midnight.js 5 set and its checker tests use the older `@midnight-ntwrk/zkir-v2`).
 
 ## Related skills
 
