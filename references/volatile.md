@@ -17,7 +17,7 @@ API surface. Skills should point here instead of embedding a point-in-time copy.
 ## Why not just `npm install @latest`
 
 Midnight packages are **co-versioned**. They only work as a tested set, and
-npm's latest is a documented trap. Two traps are live as of Nov 2026:
+npm's latest is a documented trap. Three traps are live as of Dec 2026:
 
 | Trap | What happens |
 |------|--------------|

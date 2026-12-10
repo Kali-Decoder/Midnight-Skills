@@ -14,6 +14,15 @@ export const ERRORS_PATH = join(ROOT, ".agents", "skills", "midnight-common-erro
 export const VERSIONS_API = "https://raw.githubusercontent.com/Kali-Decoder/Midnight-Skills/main/references/versions.json";
 
 const esc = (s) => String(s).replace(/\|/g, "\\|");
+// Row names for the currentMatrix table; package keys print as themselves.
+const MATRIX_LABELS = {
+  compactDevtools: "Compact devtools (`compact --version`)",
+  compact: "Compact toolchain (`compact compile --version`)",
+  languageVersion: "Language version (pragma)",
+  proofServer: "Proof server image (`midnightntwrk/proof-server`)",
+  indexer: "Indexer image (`midnightntwrk/indexer-standalone`)",
+  node: "Midnight node image (`midnightntwrk/midnight-node`)",
+};
 const table = (head, rows) =>
   [`| ${head.join(" | ")} |`, `|${head.map(() => "---").join("|")}|`, ...rows.map((r) => `| ${r.map(esc).join(" | ")} |`)].join("\n");
 
@@ -50,7 +59,7 @@ ${table(
   ["Component", "Support matrix"],
   Object.entries(v.currentMatrix)
     .filter(([k]) => k !== "note" && k !== "checked")
-    .map(([k, ver]) => [`\`${k}\``, `\`${ver}\``]),
+    .map(([k, ver]) => [MATRIX_LABELS[k] ?? `\`${k}\``, `\`${ver}\``]),
 )}
 
 To build on this set, take all of it together from the [support matrix](https://docs.midnight.network/relnotes/support-matrix). Do not mix it with the tables below. A contract compiled with 0.37.0 needs compact-runtime 0.22.x and Midnight.js 6; a 0.36.x build needs compact-runtime 0.21.0 and Midnight.js 5.

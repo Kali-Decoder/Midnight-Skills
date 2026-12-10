@@ -218,7 +218,7 @@ How the Midnight node works under the hood (consensus, storage, networking, runt
 
 ### [Version Compatibility Matrix](/.agents/skills/midnight-version-matrix/SKILL.md)
 - Pinned toolchain, language version, packages, and Docker images as one tested set.
-- Exact install commands, package scopes, and removed packages. Live copy at /api/versions.
+- Exact install commands, package scopes, and removed packages. Live copy: references/versions.json on main.
 
 ### [Why Midnight](/.agents/skills/why-midnight/SKILL.md)
 - Data protection blockchain with public/private state, selective disclosure, and zk-SNARKs.
