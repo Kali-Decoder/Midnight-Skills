@@ -11,8 +11,8 @@
   },
   "scopeNote": "Midnight.js, Wallet SDK, ledger-v9, DApp Connector and testkit publish under @midnightntwrk. compact-runtime keeps the @midnight-ntwrk name on every set (compiler output imports @midnight-ntwrk/compact-runtime). compact-js and platform-js are @midnight-ntwrk (3.0.2 / 3.0.0) on this set and moved to @midnightntwrk (6.1.0 / 4.0.0) with Midnight.js 6. midnight-js-network-id has no 5.x or 6.x release: setNetworkId was removed, pass networkId in config instead.",
   "currentMatrix": {
-    "note": "Support matrix set since 4 Dec 2026 (all three networks, ledger 9). Not yet the tested set of this repo: do not mix it with the packages below. Midnight.js 6 refuses artifacts from Compact 0.36.x (EraMismatchError) and Midnight.js 5 refuses 0.37.0 artifacts, so a project is on one set or the other.",
-    "checked": "npm view and docs.midnight.network/relnotes/support-matrix, 9 Dec 2026",
+    "note": "Support matrix set since 4 Dec 2026 (ledger 9). Everything except the node is the same on all three networks. The node is split since 11 Dec: Mainnet and Preprod need 2.1.300 (a 2.1.101 node stops at the block that enacted runtime 2001300), and Preview still runs 2.1.101. Not yet the tested set of this repo: do not mix it with the packages below. Midnight.js 6 refuses artifacts from Compact 0.36.x (EraMismatchError) and Midnight.js 5 refuses 0.37.0 artifacts, so a project is on one set or the other.",
+    "checked": "npm view and docs.midnight.network/relnotes/support-matrix, 15 Dec 2026",
     "compactDevtools": "0.5.3",
     "compact": "0.37.0",
     "languageVersion": "0.29.0",
@@ -27,7 +27,7 @@
     "@midnightntwrk/dapp-connector-api": "4.1.0",
     "proofServer": "9.0.2",
     "indexer": "4.4.101",
-    "node": "2.1.101"
+    "node": "2.1.300 (Preview: 2.1.101)"
   },
   "packages": {
     "@midnight-ntwrk/compact-runtime": "0.21.0",

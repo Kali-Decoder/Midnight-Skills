@@ -35,7 +35,8 @@ Prefer `compact update 0.36.1` (or `--no-set-default` plus
    fetch. The page also has "Copy page as Markdown", and every docs page is listed in
    <https://docs.midnight.network/llms.txt>.
 2. Pick the **network** row set (Preview / Preprod / Mainnet) you target. As of
-   Ledger 9.1 all three are identical.
+   11 Dec 2026 only the node differs: 2.1.300 on Mainnet and Preprod, 2.1.101 on
+   Preview.
 3. Take the **whole set together**: devtools, toolchain, runtime, Compact JS,
    Platform JS, on-chain runtime, wallet SDK, Midnight.js, testkit-js, DApp
    Connector, indexer, proof server.

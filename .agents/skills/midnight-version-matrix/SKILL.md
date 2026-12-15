@@ -13,7 +13,7 @@ Midnight packages only work as a **tested set**. Install the whole set below tog
 
 ## Newer support-matrix set (not yet this repo's tested set)
 
-Support matrix set since 4 Dec 2026 (all three networks, ledger 9). Not yet the tested set of this repo: do not mix it with the packages below. Midnight.js 6 refuses artifacts from Compact 0.36.x (EraMismatchError) and Midnight.js 5 refuses 0.37.0 artifacts, so a project is on one set or the other. Checked: npm view and docs.midnight.network/relnotes/support-matrix, 9 Dec 2026.
+Support matrix set since 4 Dec 2026 (ledger 9). Everything except the node is the same on all three networks. The node is split since 11 Dec: Mainnet and Preprod need 2.1.300 (a 2.1.101 node stops at the block that enacted runtime 2001300), and Preview still runs 2.1.101. Not yet the tested set of this repo: do not mix it with the packages below. Midnight.js 6 refuses artifacts from Compact 0.36.x (EraMismatchError) and Midnight.js 5 refuses 0.37.0 artifacts, so a project is on one set or the other. Checked: npm view and docs.midnight.network/relnotes/support-matrix, 15 Dec 2026.
 
 | Component | Support matrix |
 |---|---|
@@ -31,7 +31,7 @@ Support matrix set since 4 Dec 2026 (all three networks, ledger 9). Not yet the 
 | `@midnightntwrk/dapp-connector-api` | `4.1.0` |
 | Proof server image (`midnightntwrk/proof-server`) | `9.0.2` |
 | Indexer image (`midnightntwrk/indexer-standalone`) | `4.4.101` |
-| Midnight node image (`midnightntwrk/midnight-node`) | `2.1.101` |
+| Midnight node image (`midnightntwrk/midnight-node`) | `2.1.300 (Preview: 2.1.101)` |
 
 To build on this set, take all of it together from the [support matrix](https://docs.midnight.network/relnotes/support-matrix). Do not mix it with the tables below. A contract compiled with 0.37.0 needs compact-runtime 0.22.x and Midnight.js 6; a 0.36.x build needs compact-runtime 0.21.0 and Midnight.js 5.
 
