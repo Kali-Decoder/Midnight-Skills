@@ -196,25 +196,33 @@ A `witness` declares a private input callback. The **signature** is in Compact, 
 
 ```compact
 // Compact side — declaration only
-witness callerAddress(): Bytes<32>;
+witness secretKey(): Bytes<32>;
 witness findMerklePath(leaf: Bytes<32>): MerkleTreePath<10, Bytes<32>>;
 ```
 
 ```typescript
-// TypeScript side — implementation
-function callerAddress(context: WitnessContext): Uint8Array {
-  return context.coinPublicKey;  // or wallet-derived address
+// TypeScript side — implementation.
+// A witness gets WitnessContext { ledger, privateState, contractAddress }
+// and returns [nextPrivateState, value].
+type PrivateState = { secretKey: Uint8Array };
+
+function secretKey(
+  { privateState }: WitnessContext<Ledger, PrivateState>,
+): [PrivateState, Uint8Array] {
+  return [privateState, privateState.secretKey];
 }
 
 function findMerklePath(
-  context: WitnessContext,
+  { ledger, privateState }: WitnessContext<Ledger, PrivateState>,
   leaf: Uint8Array,
-): MerkleTreePath<Uint8Array> {
-  return context.ledger.items.findPathForLeaf(leaf)!;
+): [PrivateState, MerkleTreePath<Uint8Array>] {
+  return [privateState, ledger.items.findPathForLeaf(leaf)!];
 }
 ```
 
 Witness data **never touches the chain**. Only the ZK proof that the circuit ran correctly goes on-chain.
+
+**A witness cannot tell the circuit who is calling.** Its body is the caller's own TypeScript, so a `callerAddress()` witness returns whatever the transaction builder wants, and `ownPublicKey()` is filled in by the caller's own client in the same way. There is no caller field on `WitnessContext`. Derive identity in the circuit from a secret instead (Pattern 2 below), and use `ownPublicKey()` only as a payout destination. Same rule as `token-transfers` §10.
 
 ---
 
@@ -236,7 +244,7 @@ The official security docs are "coming soon." Use these patterns from the compac
 | `ledger.lookup(k)` | Key `k` and the returned value |
 | `set.member(f(x))` | `f(x)`, not `x` |
 | `merkleTree.insert(v)` | **Does NOT reveal `v`** |
-| Circuit arguments | All of them |
+| Circuit arguments | Only what reaches a ledger operation (as an argument, or through a branch that picks which ledger operations run), an `emit`, or a cross-contract call. The rest stays private |
 | `witness` return values | Nothing (stays local) |
 
 ### Pattern 1: Commitment (Store Hash, Not Value)
@@ -244,12 +252,15 @@ The official security docs are "coming soon." Use these patterns from the compac
 ```compact
 export ledger balanceCommitments: Map<Bytes<32>, Bytes<32>>;
 
+// publicKey() is Pattern 2's hash of the caller's secret: the key is proved, not claimed
 export circuit commitBalance(value: Uint<64>): [] {
   const nonce = freshNonce();
   const commitment = persistentCommit<Uint<64>>(value, nonce);
-  balanceCommitments.insert(disclose(callerAddress()), disclose(commitment));
+  balanceCommitments.insert(disclose(publicKey(secretKey())), disclose(commitment));
 }
 ```
+
+In your own contract, give this owner key its own domain separator rather than reusing Pattern 2's admin one (see "Domain separator is critical" below).
 
 **Nonce reuse = privacy catastrophe.** Two commitments with same nonce + value are identical on-chain. Always fresh nonce.
 
@@ -400,6 +411,7 @@ TypeScript bindings are also generated — import the `Contract` object from the
 
 **Ledger mistakes:**
 - Forgetting `assert` on witness outputs → witnesses are untrusted, validate them
+- Taking the caller's identity from a witness (`callerAddress()`, `ownPublicKey()`) → forgeable; compare a hash of a secret instead (Pattern 2)
 - Writing logic in `constructor` that should be in circuits → constructor runs once and is done
 - Using `HistoricMerkleTree` unnecessarily → adds storage cost; use `MerkleTree` unless past roots are needed
 - `export` on internal helper circuits → exposes surface area unnecessarily
