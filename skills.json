@@ -541,7 +541,7 @@
       "taskHint": "Pick package versions that work together, or upgrade safely",
       "routerBullets": [
         "Pinned toolchain, language version, packages, and Docker images as one tested set.",
-        "Exact install commands, package scopes, and removed packages. Live copy at /api/versions."
+        "Exact install commands, package scopes, and removed packages. Live copy: references/versions.json on main."
       ],
       "tags": [
         "Versions",

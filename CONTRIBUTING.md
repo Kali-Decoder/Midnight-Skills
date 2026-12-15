@@ -314,7 +314,7 @@ Community skills live in **your** repository and stay yours. MIDSKILLS lists the
 - `id` is unique across core and community skills (CI checks it).
 - `repository` is a public GitHub repo; `commit` is a full SHA that exists there; `path` points to a `SKILL.md` at that commit.
 - The license is OSI-approved and stated in the entry and in your repo.
-- The skill follows the same rules as core skills: Midnight-only scope, versions from `references/versions.json` (or the live `/api/versions`), no secrets.
+- The skill follows the same rules as core skills: Midnight-only scope, versions from `references/versions.json` (or its live copy on `main`), no secrets.
 - No telemetry, network calls, or install scripts the `SKILL.md` does not disclose up front.
 - Maintainers may remove an entry that goes stale (breaks against the current version set) or whose repo disappears.
 

@@ -11,7 +11,7 @@ import { dirname, join, normalize, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-export const VERSIONS_URL = process.env.MIDSKILLS_VERSIONS_URL || "https://midskills.sevryn.xyz/api/versions";
+export const VERSIONS_URL = process.env.MIDSKILLS_VERSIONS_URL || "https://raw.githubusercontent.com/Kali-Decoder/Midnight-Skills/main/references/versions.json";
 
 export function findRoot() {
   const repo = join(HERE, "..", "..", "..");

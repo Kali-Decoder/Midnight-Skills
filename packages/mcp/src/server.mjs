@@ -96,7 +96,7 @@ export function createServer(content = new Content()) {
     {
       title: "Get pinned Midnight versions",
       description:
-        "The tested Midnight version set (toolchain, language version, packages with their npm scope, Docker images, removed packages). Fetches the live set from midskills.sevryn.xyz and falls back to the bundled copy. Install these exact versions together; never @latest.",
+        "The tested Midnight version set (toolchain, language version, packages with their npm scope, Docker images, removed packages). Fetches the live set (references/versions.json on main, from raw.githubusercontent.com) and falls back to the bundled copy. Install these exact versions together; never @latest.",
       inputSchema: { live: z.boolean().optional().describe("false = skip the network and use the bundled copy") },
       annotations: { ...readOnly, openWorldHint: true },
     },
