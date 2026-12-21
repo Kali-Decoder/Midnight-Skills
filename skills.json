@@ -1147,6 +1147,25 @@
     "submission": "CONTRIBUTING.md#community-skills",
     "skills": [
       {
+        "id": "capped-cage",
+        "name": "Capped Cage",
+        "author": "Beo-Halfhand",
+        "repository": "https://github.com/Beo-Halfhand/halfhand-skills",
+        "commit": "c5c5b644f46e1ad78a0ee3730b3335755ac06688",
+        "path": "skills/capped-cage/SKILL.md",
+        "description": "Review and attack-test a contract that holds other people's funds next to an operator key: six invariants, a race harness that replays transactions with the ledger's budget, a mutant sweep, and examples for an agent allowance and a pot that pays on another contract's verdict.",
+        "category": "domain",
+        "tags": [
+          "compact",
+          "security",
+          "escrow",
+          "front-running",
+          "testing",
+          "mutation-testing"
+          ],
+        "license": "Apache-2.0"
+      },
+      {
         "id": "sealed-count-proof",
         "name": "Sealed Count Proof",
         "author": "Beo-Halfhand",
