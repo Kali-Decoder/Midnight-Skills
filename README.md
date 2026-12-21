@@ -258,7 +258,9 @@ How the Midnight node works under the hood (consensus, storage, networking, runt
 <!-- SKILLS_REGISTRY:COMMUNITY -->
 Skills written and maintained by the community in their own repositories. Each entry is pinned to one reviewed commit; MIDSKILLS lists them but does not bundle them in the npm package or Claude plugin.
 
-_No community skills yet. Be the first: see [Community skills](CONTRIBUTING.md#community-skills)._
+| Skill | Description | Author | Pinned commit |
+|-------|-------------|--------|---------------|
+| [Capped Cage](https://github.com/Beo-Halfhand/halfhand-skills/blob/c5c5b644f46e1ad78a0ee3730b3335755ac06688/skills/capped-cage/SKILL.md) | Review and attack-test a contract that holds other people's funds next to an operator key: six invariants, a race harness that replays transactions with the ledger's budget, a mutant sweep, and examples for an agent allowance and a pot that pays on another contract's verdict. | Beo-Halfhand | `c5c5b64` |
 <!-- /SKILLS_REGISTRY:COMMUNITY -->
 
 Want yours listed? Open a [community skill submission](https://github.com/Kali-Decoder/Midnight-skills/issues/new?template=community-skill.yml) and follow [Community skills](CONTRIBUTING.md#community-skills).
