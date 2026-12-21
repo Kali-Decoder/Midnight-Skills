@@ -258,7 +258,9 @@ How the Midnight node works under the hood (consensus, storage, networking, runt
 <!-- SKILLS_REGISTRY:COMMUNITY -->
 Skills written and maintained by the community in their own repositories. Each entry is pinned to one reviewed commit; MIDSKILLS lists them but does not bundle them in the npm package or Claude plugin.
 
-_No community skills yet. Be the first: see [Community skills](CONTRIBUTING.md#community-skills)._
+| Skill | Description | Author | Pinned commit |
+|-------|-------------|--------|---------------|
+| [Sealed Count Proof](https://github.com/Beo-Halfhand/halfhand-skills/blob/c5c5b644f46e1ad78a0ee3730b3335755ac06688/skills/sealed-count-proof/SKILL.md) | Seal private values on chain, then prove a count over them, or whether a group's sealed amounts reached a goal, without showing them. Two example contracts and a test kit that shows cheats are refused by the circuit, not just the client. | Beo-Halfhand | `c5c5b64` |
 <!-- /SKILLS_REGISTRY:COMMUNITY -->
 
 Want yours listed? Open a [community skill submission](https://github.com/Kali-Decoder/Midnight-skills/issues/new?template=community-skill.yml) and follow [Community skills](CONTRIBUTING.md#community-skills).

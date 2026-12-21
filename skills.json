@@ -1145,6 +1145,26 @@
   "community": {
     "description": "Skills written and maintained by the community in their own repositories. Each entry is pinned to one reviewed commit; MIDSKILLS lists them but does not bundle them in the npm package or Claude plugin.",
     "submission": "CONTRIBUTING.md#community-skills",
-    "skills": []
+    "skills": [
+      {
+        "id": "sealed-count-proof",
+        "name": "Sealed Count Proof",
+        "author": "Beo-Halfhand",
+        "repository": "https://github.com/Beo-Halfhand/halfhand-skills",
+        "commit": "c5c5b644f46e1ad78a0ee3730b3335755ac06688",
+        "path": "skills/sealed-count-proof/SKILL.md",
+        "description": "Seal private values on chain, then prove a count over them, or whether a group's sealed amounts reached a goal, without showing them. Two example contracts and a test kit that shows cheats are refused by the circuit, not just the client.",
+        "category": "domain",
+        "tags": [
+          "compact",
+          "privacy",
+          "commit-reveal",
+          "zero-knowledge",
+          "testing",
+          "mutation-testing"
+        ],
+        "license": "Apache-2.0"
+      }
+    ]
   }
 }
