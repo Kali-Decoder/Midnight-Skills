@@ -1189,7 +1189,7 @@
         "name": "DUST Wallet",
         "author": "Beo-Halfhand",
         "repository": "https://github.com/Beo-Halfhand/halfhand-skills",
-        "commit": "a513f88522edf4c82620316e4906f802ce9b9745",
+        "commit": "e5a160f92483b59c4b213e6115dc6fe0758dd8f8",
         "path": "skills/dust-wallet/SKILL.md",
         "description": "Set up a wallet that pays its own fees in DUST from a script or agent: seed, faucet address, first sync, registering NIGHT for DUST once, spendable DUST, one small transaction that proves it, and what a call costs. Preview and Preprod; refuses mainnet.",
         "category": "domain",
