@@ -1162,7 +1162,7 @@
           "front-running",
           "testing",
           "mutation-testing"
-          ],
+        ],
         "license": "Apache-2.0"
       },
       {
@@ -1181,6 +1181,25 @@
           "zero-knowledge",
           "testing",
           "mutation-testing"
+        ],
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "dust-wallet",
+        "name": "DUST Wallet",
+        "author": "Beo-Halfhand",
+        "repository": "https://github.com/Beo-Halfhand/halfhand-skills",
+        "commit": "a513f88522edf4c82620316e4906f802ce9b9745",
+        "path": "skills/dust-wallet/SKILL.md",
+        "description": "Set up a wallet that pays its own fees in DUST from a script or agent: seed, faucet address, first sync, registering NIGHT for DUST once, spendable DUST, one small transaction that proves it, and what a call costs. Preview and Preprod; refuses mainnet.",
+        "category": "domain",
+        "tags": [
+          "dust",
+          "wallet",
+          "fees",
+          "wallet-sdk",
+          "faucet",
+          "preprod"
         ],
         "license": "Apache-2.0"
       }
