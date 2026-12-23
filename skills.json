@@ -493,6 +493,27 @@
       ]
     },
     {
+      "id": "passport-signed-sign-in",
+      "name": "Passport Signed Sign-In",
+      "author": "Kali-Decoder",
+      "path": ".agents/skills/passport-signed-sign-in/SKILL.md",
+      "description": "Log users in with the official Passport SDK beta: server-issued nonce, passkey signature, server-side verification, replay and login-CSRF protection. No spending. Test networks only.",
+      "enabled": true,
+      "featured": false,
+      "category": "wallet",
+      "taskHint": "Log users in with Passport and create a server session (official SDK beta)",
+      "routerBullets": [
+        "Server nonce, signInUrl, /signed-in callback, verifySignIn on the server; no SDK in the browser.",
+        "Atomic session-bound nonces, every refusal reason and outage. Test networks only."
+      ],
+      "tags": [
+        "Passport",
+        "Sign-In",
+        "Authentication",
+        "Passkey"
+      ]
+    },
+    {
       "id": "compact",
       "name": "Compact",
       "path": ".agents/skills/compact/SKILL.md",

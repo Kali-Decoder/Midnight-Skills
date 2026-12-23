@@ -399,6 +399,7 @@ Run the type check and the bundle build, then test each row against the operator
 
 | Task | Skill |
 |---|---|
+| Log a user in and create a server session | `passport-signed-sign-in/` |
 | Build your own passkey accounts and custody contracts (a separate prototype, not this SDK) | `midnight-passport/` |
 | Run that prototype locally | `example-passport-dapp/` |
 | Connect an extension wallet such as 1AM or Lace | `react-wallet-connector/` |

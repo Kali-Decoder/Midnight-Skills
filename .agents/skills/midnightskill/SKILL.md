@@ -46,6 +46,7 @@ Everything you need to write, test, and ship a Midnight dApp: setup, Compact, wa
 | Build and run the Midnight Passport foundations dApp | `example-passport-dapp/` |
 | Integrate Midnight Passport (passkey Night ID + custody account) | `midnight-passport/` |
 | Add a Connect with Passport button (official SDK beta, spending grant) | `passport-connect/` |
+| Log users in with Passport and create a server session (official SDK beta) | `passport-signed-sign-in/` |
 | Write Compact smart contracts | `compact/` |
 | Debug Compact contracts, read errors, manage versions | `testing/` |
 | Look up an error message or code and fix it | `midnight-common-errors/` |
@@ -196,6 +197,10 @@ How the Midnight node works under the hood (consensus, storage, networking, runt
 ### [Passport Connect](/.agents/skills/passport-connect/SKILL.md)
 - Official @midnightntwrk/passport beta: grant scope, redirect, /granted callback, on-chain check, reconnect.
 - Every connection state and refusal reason, ACC file check, Vite setup. Test networks only.
+
+### [Passport Signed Sign-In](/.agents/skills/passport-signed-sign-in/SKILL.md)
+- Server nonce, signInUrl, /signed-in callback, verifySignIn on the server; no SDK in the browser.
+- Atomic session-bound nonces, every refusal reason and outage. Test networks only.
 
 ### [React Wallet Connector](/.agents/skills/react-wallet-connector/SKILL.md)
 - Scaffold a React + Vite app with DApp Connector API wallet connection.
