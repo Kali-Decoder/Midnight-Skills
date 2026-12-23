@@ -264,6 +264,7 @@ Skills written and maintained by the community in their own repositories. Each e
 | Skill | Description | Author | Pinned commit |
 |-------|-------------|--------|---------------|
 | [Capped Cage](https://github.com/Beo-Halfhand/halfhand-skills/blob/c5c5b644f46e1ad78a0ee3730b3335755ac06688/skills/capped-cage/SKILL.md) | Review and attack-test a contract that holds other people's funds next to an operator key: six invariants, a race harness that replays transactions with the ledger's budget, a mutant sweep, and examples for an agent allowance and a pot that pays on another contract's verdict. | Beo-Halfhand | `c5c5b64` |
+| [DUST Wallet](https://github.com/Beo-Halfhand/halfhand-skills/blob/e5a160f92483b59c4b213e6115dc6fe0758dd8f8/skills/dust-wallet/SKILL.md) | Set up a wallet that pays its own fees in DUST from a script or agent: seed, faucet address, first sync, registering NIGHT for DUST once, spendable DUST, one small transaction that proves it, and what a call costs. Preview and Preprod; refuses mainnet. | Beo-Halfhand | `e5a160f` |
 | [Sealed Count Proof](https://github.com/Beo-Halfhand/halfhand-skills/blob/c5c5b644f46e1ad78a0ee3730b3335755ac06688/skills/sealed-count-proof/SKILL.md) | Seal private values on chain, then prove a count over them, or whether a group's sealed amounts reached a goal, without showing them. Two example contracts and a test kit that shows cheats are refused by the circuit, not just the client. | Beo-Halfhand | `c5c5b64` |
 <!-- /SKILLS_REGISTRY:COMMUNITY -->
 
