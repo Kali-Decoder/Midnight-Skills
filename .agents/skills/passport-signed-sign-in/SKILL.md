@@ -99,7 +99,7 @@ import {
   type SignInVerification,
   type SignInVerifier,
 } from '@midnightntwrk/passport/connect';
-import { openAccBuild } from '@midnightntwrk/passport/contract';
+import { ACC_MODULE_FILE, openAccBuild } from '@midnightntwrk/passport/contract';
 
 const LIFETIME_MS = 5 * 60_000;
 
@@ -127,7 +127,10 @@ export async function openVerifier(config: SignInConfig): Promise<Omit<SignInVer
   await platform.loadRuntimes(); // must finish before the contract module is imported
   const build = await openAccBuild(
     async (path) => new Uint8Array(await readFile(join(config.accDir, path))),
-    () => import(pathToFileURL(join(config.accDir, 'contract/index.js')).href),
+    async (artifact) => {
+      await artifact.read(ACC_MODULE_FILE); // openAccBuild does not hash this file itself
+      return import(pathToFileURL(join(config.accDir, ACC_MODULE_FILE)).href);
+    },
   );
   const indexerUrl = `${config.indexerUrl}/api/v4/graphql`;
   const indexerWsUrl = `${indexerUrl.replace(/^http/, 'ws')}/ws`;
@@ -333,7 +336,7 @@ The nonce is checked last, so a failed check never uses up a good nonce. Times p
 - [ ] Only `account` and `name` from an `ok: true` result are trusted
 - [ ] Untested rows and missing operator values were reported
 
-**What was tested for this skill (23 Dec 2026):** the code above ran on Node 24 against the published 0.1.0-beta.0 package. The account was real contract state, built locally from the ACC files, with a software passkey and an in-memory name registry. Success and the refusals `replay`, `issued-at`, `name`, `signature`, `not-a-device`, `chain`, `domain`, `refused` and `no-answer` behaved as described, as did concurrent use, use from another session, and a retry after an outage. A headless Chromium round trip through a stand-in Passport page created exactly one session. The live preview Passport page accepted the request and showed its sign-in prompt. **Not tested:** a sign-in with a real Passport account, a live name registry, and the Redis and SQL stores.
+**What was tested for this skill (23 Dec 2026):** the code above ran on Node 24 against the published 0.1.0-beta.0 package. The account was real contract state, built locally from the ACC files, with a software passkey and an in-memory name registry. Success and the refusals `replay`, `issued-at`, `name`, `signature`, `not-a-device`, `chain`, `domain`, `refused` and `no-answer` behaved as described, as did a modified contract file (refused before its code ran), concurrent use, use from another session, and a retry after an outage. A headless Chromium round trip through a stand-in Passport page created exactly one session. The live preview Passport page accepted the request and showed its sign-in prompt. **Not tested:** a sign-in with a real Passport account, a live name registry, and the Redis and SQL stores.
 
 ---
 
@@ -342,6 +345,7 @@ The nonce is checked last, so a failed check never uses up a good nonce. Times p
 | Task | Skill |
 |---|---|
 | Request a spending allowance | `passport-connect/` |
+| Verify, serve or upgrade the ACC files | `passport-acc-setup/` |
 | Build your own passkey accounts (a separate prototype, not this SDK) | `midnight-passport/` |
 | Indexer endpoints and queries | `indexer/` |
 | Review before release | `midnight-security-checklist/` |

@@ -514,6 +514,27 @@
       ]
     },
     {
+      "id": "passport-acc-setup",
+      "name": "Passport ACC Setup",
+      "author": "Kali-Decoder",
+      "path": ".agents/skills/passport-acc-setup/SKILL.md",
+      "description": "Download, verify, load, serve and upgrade the Account Custody Contract files that the official Passport SDK beta needs, in Node, Vite and esbuild. Test networks only.",
+      "enabled": true,
+      "featured": false,
+      "category": "wallet",
+      "taskHint": "Set up, verify or upgrade the Passport contract (ACC) files, or fix ARTIFACT_PIN errors",
+      "routerBullets": [
+        "Checksum, manifest pin and contract hash check; Node, Vite and esbuild loading; safe /acc/ route.",
+        "SDK upgrade procedure, CI, and every ARTIFACT_* error with its fix. Test networks only."
+      ],
+      "tags": [
+        "Passport",
+        "ACC",
+        "Setup",
+        "Troubleshooting"
+      ]
+    },
+    {
       "id": "compact",
       "name": "Compact",
       "path": ".agents/skills/compact/SKILL.md",

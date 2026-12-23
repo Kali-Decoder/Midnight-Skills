@@ -47,6 +47,7 @@ Everything you need to write, test, and ship a Midnight dApp: setup, Compact, wa
 | Integrate Midnight Passport (passkey Night ID + custody account) | `midnight-passport/` |
 | Add a Connect with Passport button (official SDK beta, spending grant) | `passport-connect/` |
 | Log users in with Passport and create a server session (official SDK beta) | `passport-signed-sign-in/` |
+| Set up, verify or upgrade the Passport contract (ACC) files, or fix ARTIFACT_PIN errors | `passport-acc-setup/` |
 | Write Compact smart contracts | `compact/` |
 | Debug Compact contracts, read errors, manage versions | `testing/` |
 | Look up an error message or code and fix it | `midnight-common-errors/` |
@@ -193,6 +194,10 @@ How the Midnight node works under the hood (consensus, storage, networking, runt
 ### [NFT](/.agents/skills/nft/SKILL.md)
 - Build shielded and unshielded NFTs on Midnight.
 - OpenZeppelin NonFungibleToken, mint, transfer, metadata, privacy patterns.
+
+### [Passport ACC Setup](/.agents/skills/passport-acc-setup/SKILL.md)
+- Checksum, manifest pin and contract hash check; Node, Vite and esbuild loading; safe /acc/ route.
+- SDK upgrade procedure, CI, and every ARTIFACT_* error with its fix. Test networks only.
 
 ### [Passport Connect](/.agents/skills/passport-connect/SKILL.md)
 - Official @midnightntwrk/passport beta: grant scope, redirect, /granted callback, on-chain check, reconnect.
