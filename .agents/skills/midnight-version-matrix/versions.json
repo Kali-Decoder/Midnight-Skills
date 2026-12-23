@@ -42,10 +42,6 @@
     "@midnightntwrk/testkit-js": "5.0.2",
     "@midnightntwrk/midnight-js-compact": "5.0.2"
   },
-  "passportPackages": {
-    "@midnightntwrk/passport": "0.1.0-beta.0",
-    "@midnightntwrk/midnight-js-protocol": "5.0.3"
-  },
   "removed": {
     "@midnight-ntwrk/midnight-js-network-id": "setNetworkId removed in Midnight.js 5; networkId lives in providers.config / wallet configuration",
     "@midnight-ntwrk/ledger-v8": "replaced by @midnightntwrk/ledger-v9; mainnet no longer decodes Ledger 8 transactions",

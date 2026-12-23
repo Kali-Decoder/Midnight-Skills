@@ -172,7 +172,7 @@ Everything you need to write, test, and ship a Midnight dApp: setup, Compact, wa
 </details>
 
 <details>
-<summary><strong>Wallet & Integration</strong> — 8 skills · 1AM wallet and React connector flows</summary>
+<summary><strong>Wallet & Integration</strong> — 5 skills · 1AM wallet and React connector flows</summary>
 
 | Skill | Description |
 |-------|-------------|
@@ -180,9 +180,6 @@ Everything you need to write, test, and ship a Midnight dApp: setup, Compact, wa
 | [Dynamic Midnight Wallet](.agents/skills/dynamic-midnight-wallet/SKILL.md) | Scaffold React + Vite with Dynamic.xyz Midnight wallets — external (1AM) and embedded MPC: unshielded, shielded, DUST, balances, send. |
 | [Gero Wallet](.agents/skills/gero-wallet/SKILL.md) | Connect a Midnight dApp to Gero Wallet via the standard DApp Connector API 4.1.0: balances, in-wallet DUST from NIGHT/cNIGHT, delegated proving, prove-fund-submit. |
 | [Midnight Passport](.agents/skills/midnight-passport/SKILL.md) | Integrate Midnight Passport — passkey device secrets, custody accounts, Night ID registry, PassportAccount client API. |
-| [Passport ACC Setup](.agents/skills/passport-acc-setup/SKILL.md) | Download, verify, load, serve and upgrade the Account Custody Contract files that the official Passport SDK beta needs, in Node, Vite and esbuild. Test networks only. |
-| [Passport Connect](.agents/skills/passport-connect/SKILL.md) | Add a "Connect with Passport" button with the official Passport SDK beta: request a spending grant, verify the callback on chain, reconnect on reload, disconnect. Test networks only. |
-| [Passport Signed Sign-In](.agents/skills/passport-signed-sign-in/SKILL.md) | Log users in with the official Passport SDK beta: server-issued nonce, passkey signature, server-side verification, replay and login-CSRF protection. No spending. Test networks only. |
 | [React Wallet Connector](.agents/skills/react-wallet-connector/SKILL.md) | Scaffold a React + Vite app with DApp Connector API wallet connection, connect/disconnect UI, and unshielded address display. |
 
 </details>

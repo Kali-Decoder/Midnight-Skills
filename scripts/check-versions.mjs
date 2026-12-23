@@ -24,8 +24,7 @@ const ALLOW_MARKER = "<!-- pin-ok -->";
 const FIX = process.argv.includes("--fix");
 
 const pins = JSON.parse(readFileSync(PINS_FILE, "utf8"));
-// passportPackages: beta SDK set used only by the passport-* skills, kept out of the general install set.
-const pkgPins = { ...pins.packages, ...pins.nodePackages, ...pins.passportPackages };
+const pkgPins = { ...pins.packages, ...pins.nodePackages };
 const removed = pins.removed ?? {};
 const tc = pins.toolchain;
 const dockerPins = Object.fromEntries(
