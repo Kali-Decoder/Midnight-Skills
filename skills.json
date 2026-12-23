@@ -472,6 +472,69 @@
       ]
     },
     {
+      "id": "passport-connect",
+      "name": "Passport Connect",
+      "author": "Kali-Decoder",
+      "path": ".agents/skills/passport-connect/SKILL.md",
+      "description": "Add a \"Connect with Passport\" button with the official Passport SDK beta: request a spending grant, verify the callback on chain, reconnect on reload, disconnect. Test networks only.",
+      "enabled": true,
+      "featured": false,
+      "category": "wallet",
+      "taskHint": "Add a Connect with Passport button (official SDK beta, spending grant)",
+      "routerBullets": [
+        "Official @midnightntwrk/passport beta: grant scope, redirect, /granted callback, on-chain check, reconnect.",
+        "Every connection state and refusal reason, ACC file check, Vite setup. Test networks only."
+      ],
+      "tags": [
+        "Passport",
+        "Grant",
+        "Connect",
+        "Wallet"
+      ]
+    },
+    {
+      "id": "passport-signed-sign-in",
+      "name": "Passport Signed Sign-In",
+      "author": "Kali-Decoder",
+      "path": ".agents/skills/passport-signed-sign-in/SKILL.md",
+      "description": "Log users in with the official Passport SDK beta: server-issued nonce, passkey signature, server-side verification, replay and login-CSRF protection. No spending. Test networks only.",
+      "enabled": true,
+      "featured": false,
+      "category": "wallet",
+      "taskHint": "Log users in with Passport and create a server session (official SDK beta)",
+      "routerBullets": [
+        "Server nonce, signInUrl, /signed-in callback, verifySignIn on the server; no SDK in the browser.",
+        "Atomic session-bound nonces, every refusal reason and outage. Test networks only."
+      ],
+      "tags": [
+        "Passport",
+        "Sign-In",
+        "Authentication",
+        "Passkey"
+      ]
+    },
+    {
+      "id": "passport-acc-setup",
+      "name": "Passport ACC Setup",
+      "author": "Kali-Decoder",
+      "path": ".agents/skills/passport-acc-setup/SKILL.md",
+      "description": "Download, verify, load, serve and upgrade the Account Custody Contract files that the official Passport SDK beta needs, in Node, Vite and esbuild. Test networks only.",
+      "enabled": true,
+      "featured": false,
+      "category": "wallet",
+      "taskHint": "Set up, verify or upgrade the Passport contract (ACC) files, or fix ARTIFACT_PIN errors",
+      "routerBullets": [
+        "Checksum, manifest pin and contract hash check; Node, Vite and esbuild loading; safe /acc/ route.",
+        "SDK upgrade procedure, CI, and every ARTIFACT_* error with its fix. Test networks only."
+      ],
+      "tags": [
+        "Passport",
+        "ACC",
+        "Setup",
+        "Troubleshooting"
+      ]
+    },
+    {
       "id": "compact",
       "name": "Compact",
       "path": ".agents/skills/compact/SKILL.md",
