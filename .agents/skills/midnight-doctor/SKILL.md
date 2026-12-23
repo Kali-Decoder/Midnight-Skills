@@ -22,7 +22,7 @@ One command that compares Node, the Compact devtools and toolchain, Docker image
    `<this-skill>` is where this skill is installed, e.g. `.agents/skills/midnight-doctor` or `.claude/skills/midnight-doctor`. Node 18+ is enough to run it; it has no dependencies.
 
 2. Read the `INFO [pins]` line first: it says which pin set was used.
-   - Live: `https://midskills.sevryn.xyz/api/versions` (the current pins).
+   - Live: `references/versions.json` on `main`, read from raw.githubusercontent.com (the current pins).
    - Bundled: `pins.json` next to this file, a copy of `references/versions.json` made at release time. Use `--offline` to force it, or `--pins <file-or-url>` to use another set.
 3. Fix every **FAIL** before touching application code. Most "my code is wrong" reports are a FAIL here: a toolchain/runtime mismatch, a removed package, two scopes of Midnight.js, or two copies of `compact-runtime`.
 4. Treat **WARN** as a decision for the user: ranges (`^`/`~`) instead of exact pins, packages without a tested pin, an older pragma, no proof server running.
@@ -49,6 +49,7 @@ One command that compares Node, the Compact devtools and toolchain, Docker image
 |---------|-----|
 | `No pins: live endpoint unreachable` | You are offline and the bundled `pins.json` is missing (partial install). Pass `--pins` with a path to `references/versions.json` from this repo. |
 | Live pins differ from what a skill shows | The live set is newer. Follow the live set and the support matrix; skills are synced to it on the next release. |
+| A project on the 4 Dec 2026 support-matrix set (Compact 0.37.0, Midnight.js 6, `@midnightntwrk/compact-js` 6.1.0) gets FAILs for the toolchain, the versions and the compact-js scope | Expected until this repo moves to that set: the doctor compares against the tested 0.36.1 set. Do not downgrade a working 0.37.0 project to clear them. Check it against the [support matrix](https://docs.midnight.network/relnotes/support-matrix) instead. |
 | A package you need "has no tested pin" | Do not pick a version yourself. Tell the user, and check the [support matrix](https://docs.midnight.network/relnotes/support-matrix). |
 
 ## Related skills
