@@ -472,6 +472,27 @@
       ]
     },
     {
+      "id": "passport-connect",
+      "name": "Passport Connect",
+      "author": "Kali-Decoder",
+      "path": ".agents/skills/passport-connect/SKILL.md",
+      "description": "Add a \"Connect with Passport\" button with the official Passport SDK beta: request a spending grant, verify the callback on chain, reconnect on reload, disconnect. Test networks only.",
+      "enabled": true,
+      "featured": false,
+      "category": "wallet",
+      "taskHint": "Add a Connect with Passport button (official SDK beta, spending grant)",
+      "routerBullets": [
+        "Official @midnightntwrk/passport beta: grant scope, redirect, /granted callback, on-chain check, reconnect.",
+        "Every connection state and refusal reason, ACC file check, Vite setup. Test networks only."
+      ],
+      "tags": [
+        "Passport",
+        "Grant",
+        "Connect",
+        "Wallet"
+      ]
+    },
+    {
       "id": "compact",
       "name": "Compact",
       "path": ".agents/skills/compact/SKILL.md",

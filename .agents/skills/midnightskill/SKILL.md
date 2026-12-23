@@ -45,6 +45,7 @@ Everything you need to write, test, and ship a Midnight dApp: setup, Compact, wa
 | Connect a dApp to Gero Wallet (DApp Connector, DUST, proof servers) | `gero-wallet/` |
 | Build and run the Midnight Passport foundations dApp | `example-passport-dapp/` |
 | Integrate Midnight Passport (passkey Night ID + custody account) | `midnight-passport/` |
+| Add a Connect with Passport button (official SDK beta, spending grant) | `passport-connect/` |
 | Write Compact smart contracts | `compact/` |
 | Debug Compact contracts, read errors, manage versions | `testing/` |
 | Look up an error message or code and fix it | `midnight-common-errors/` |
@@ -191,6 +192,10 @@ How the Midnight node works under the hood (consensus, storage, networking, runt
 ### [NFT](/.agents/skills/nft/SKILL.md)
 - Build shielded and unshielded NFTs on Midnight.
 - OpenZeppelin NonFungibleToken, mint, transfer, metadata, privacy patterns.
+
+### [Passport Connect](/.agents/skills/passport-connect/SKILL.md)
+- Official @midnightntwrk/passport beta: grant scope, redirect, /granted callback, on-chain check, reconnect.
+- Every connection state and refusal reason, ACC file check, Vite setup. Test networks only.
 
 ### [React Wallet Connector](/.agents/skills/react-wallet-connector/SKILL.md)
 - Scaffold a React + Vite app with DApp Connector API wallet connection.

@@ -31,6 +31,7 @@
     "./.agents/skills/gero-wallet",
     "./.agents/skills/example-passport-dapp",
     "./.agents/skills/midnight-passport",
+    "./.agents/skills/passport-connect",
     "./.agents/skills/compact",
     "./.agents/skills/testing",
     "./.agents/skills/midnight-common-errors",
