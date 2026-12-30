@@ -201,10 +201,11 @@ Everything you need to write, test, and ship a Midnight dApp: setup, Compact, wa
 </details>
 
 <details>
-<summary><strong>Domain & Tokens</strong> — 4 skills · NFTs, token transfers, and platform-specific guides</summary>
+<summary><strong>Domain & Tokens</strong> — 5 skills · NFTs, token transfers, and platform-specific guides</summary>
 
 | Skill | Description |
 |-------|-------------|
+| [Custody Accounts](.agents/skills/custody-accounts/SKILL.md) | Build a custody account contract from MIP-0012 and MIP-0013: private shielded holdings, device signatures, encrypted inbox, with a tested contract and client. Accepted standards, not yet shipped; prototypes and test networks only. |
 | [NFT](.agents/skills/nft/SKILL.md) | Build shielded and unshielded NFTs on Midnight using OpenZeppelin Compact contracts. |
 | [Security](.agents/skills/security/SKILL.md) | Privacy audit checklist, data leak patterns, defensive Compact patterns. |
 | [Security Checklist](.agents/skills/midnight-security-checklist/SKILL.md) | Pre-ship pass/fail security and privacy gate for a Midnight dApp: disclosure, cryptography, authorization, transaction semantics, keys, and deploy. |

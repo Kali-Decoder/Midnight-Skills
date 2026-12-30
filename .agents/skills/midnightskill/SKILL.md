@@ -45,6 +45,7 @@ Everything you need to write, test, and ship a Midnight dApp: setup, Compact, wa
 | Connect a dApp to Gero Wallet (DApp Connector, DUST, proof servers) | `gero-wallet/` |
 | Build and run the Midnight Passport foundations dApp | `example-passport-dapp/` |
 | Integrate Midnight Passport (passkey Night ID + custody account) | `midnight-passport/` |
+| Build a custody account contract with device signatures (MIP-0012, MIP-0013) | `custody-accounts/` |
 | Add a Connect with Passport button (official SDK beta, spending grant) | `passport-connect/` |
 | Log users in with Passport and create a server session (official SDK beta) | `passport-signed-sign-in/` |
 | Set up, verify or upgrade the Passport contract (ACC) files, or fix ARTIFACT_PIN errors | `passport-acc-setup/` |
@@ -115,6 +116,10 @@ How the Midnight node works under the hood (consensus, storage, networking, runt
 ### [Compact Language Engineering](/.agents/skills/compact-language-engineering/SKILL.md)
 - Grammar source of truth (parser.ss/lexer.ss at the toolchain tag), full token spec, precedence table, verified ambiguity hazards.
 - tree-sitter-compact gaps, Grammar-Kit/JFlex port, Nite LSP design, differential test harness with the compiler as oracle.
+
+### [Custody Accounts](/.agents/skills/custody-accounts/SKILL.md)
+- One contract per user: shielded holdings stay out of public state, every release needs a device signature.
+- Contract, signer, encrypted inbox and attack tests; known gaps listed. Prototypes and test networks only.
 
 ### [Doctor](/.agents/skills/midnight-doctor/SKILL.md)
 - Read-only script: Node, Compact devtools/toolchain, Docker images, proof server, package.json pins, pragmas.

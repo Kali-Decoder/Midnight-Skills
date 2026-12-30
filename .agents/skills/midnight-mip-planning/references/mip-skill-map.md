@@ -164,6 +164,6 @@ MIP-0012 (contract custody), MIP-0013 (multi-key authorisation, requires 0012), 
 
 | Change | Date | Skill work now unblocked |
 |---|---|---|
-| MIP-0012 / MIP-0013 → Accepted | 15 Dec 2026 | Custody-account skill; Passport skills have a rewrite target |
+| MIP-0012 / MIP-0013 → Accepted | 15 Dec 2026 | Custody-account skill drafted 31 Dec 2026 (`custody-accounts/`; recovery and node tests still open). Passport skills have a rewrite target |
 | MIP-0033 → Accepted | 15 Dec 2026 | Scoped grants in the Fee Abstraction skill |
 | MPS-0013 gained MIP-0028 (Proposed) | 15 Dec 2026 | ZSwap business logic can be covered as a proposal, not as buildable |

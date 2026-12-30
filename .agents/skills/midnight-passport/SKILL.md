@@ -407,6 +407,7 @@ The demo uses a localnet genesis wallet: Wallet SDK 2.x `WalletFacade.init` star
 | Need | Skill |
 |------|-------|
 | Full runnable demo | `example-passport-dapp/` |
+| Custody contract that follows MIP-0012 and MIP-0013 | `custody-accounts/` |
 | Compact language | `compact/` |
 | Wallet connect / dust-free | `1am-wallet/`, `dynamic-midnight-wallet/` |
 | Providers / deploy | `midnight-js/` |

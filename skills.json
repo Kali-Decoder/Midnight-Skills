@@ -472,6 +472,27 @@
       ]
     },
     {
+      "id": "custody-accounts",
+      "name": "Custody Accounts",
+      "author": "Kali-Decoder",
+      "path": ".agents/skills/custody-accounts/SKILL.md",
+      "description": "Build a custody account contract from MIP-0012 and MIP-0013: private shielded holdings, device signatures, encrypted inbox, with a tested contract and client. Accepted standards, not yet shipped; prototypes and test networks only.",
+      "enabled": true,
+      "featured": false,
+      "category": "domain",
+      "taskHint": "Build a custody account contract with device signatures (MIP-0012, MIP-0013)",
+      "routerBullets": [
+        "One contract per user: shielded holdings stay out of public state, every release needs a device signature.",
+        "Contract, signer, encrypted inbox and attack tests; known gaps listed. Prototypes and test networks only."
+      ],
+      "tags": [
+        "Custody",
+        "MIP-0012",
+        "MIP-0013",
+        "Security"
+      ]
+    },
+    {
       "id": "passport-connect",
       "name": "Passport Connect",
       "author": "Kali-Decoder",
