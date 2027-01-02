@@ -5,7 +5,7 @@
  *   node doctor.mjs [projectDir] [--json] [--offline] [--pins <file-or-url>]
  *
  * Pins are resolved in this order: --pins, the live MIDSKILLS endpoint
- * (MIDSKILLS_VERSIONS_URL, default https://midskills.sevryn.xyz/api/versions),
+ * (MIDSKILLS_VERSIONS_URL, default: references/versions.json on main, read from raw.githubusercontent.com),
  * then the copy bundled next to this skill (../pins.json, generated from references/versions.json).
  * Read-only: it runs version commands and reads files, it never installs or edits anything.
  * Exit code: 0 = no FAIL, 1 = at least one FAIL, 2 = doctor itself could not run.
@@ -27,7 +27,7 @@ const positional = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== 
 const PROJECT = resolve(positional[0] || process.cwd());
 const JSON_OUT = flag("--json");
 const OFFLINE = flag("--offline") || process.env.MIDSKILLS_OFFLINE === "1";
-const LIVE_URL = process.env.MIDSKILLS_VERSIONS_URL || "https://midskills.sevryn.xyz/api/versions";
+const LIVE_URL = process.env.MIDSKILLS_VERSIONS_URL || "https://raw.githubusercontent.com/Kali-Decoder/Midnight-Skills/main/references/versions.json";
 
 const results = [];
 const add = (status, area, message, fix) => results.push({ status, area, message, ...(fix ? { fix } : {}) });
